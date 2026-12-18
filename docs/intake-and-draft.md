@@ -8,16 +8,27 @@ Draft builder runs in the responder. Provision step comes later.
 Subject line: Create my ai@
 Sent to: ai@modern.business
 
-The request email carries five fields. Plain text. One per line.
+Signup asks one thing. The address you want. (Joe, 2026-12-18)
+The sender address is the account. No form fields beyond that.
+The site and builders page build this email for the person.
+They review it in their mail app. They press send themselves.
+Plain email works the same way at any time.
 
-Address wanted: name@ or ai+name@modern.business
+First line: Address wanted: ai+name@modern.business
+A bare name on the page becomes ai+name@modern.business.
+A full address on another domain means the own domain tier.
+
+Everything else comes later. One question at a time by email.
+Purpose first. Then reply style. Then anything else needed.
+The draft builder treats missing fields as follow-up questions,
+not as blockers. A request with only an address still gets a draft.
+
+Questions asked later, in order:
+
 What it is for: one or two sentences
 How replies should sound: short plain text / rich page / weekly digest
 Your name: optional
 Anything else: optional
-
-The builders page builds this email for the person.
-They review it in their mail app. They press send themselves.
 
 ## Address rules
 
@@ -48,7 +59,8 @@ To decline: reply DECLINE project: ai+name@modern.business
 
 ## What the responder checks
 
-1. The address fits the rules above.
+1. The address fits the rules above. The page already warns
+   on reserved and taken names. The responder checks again.
 2. The address is not in the directory. Not live. Not retired.
 3. The request is a person asking. Not automated mail.
 4. The purpose is clear enough to provision. If not, one question back.
@@ -64,11 +76,3 @@ The directory listing goes live only after the test passes.
 The owner gets one handover email. How to change anything.
 How to turn it off. Who can read the mail.
 
-## Intake v2: one question (Joe, 2026-12-18)
-
-Signup asks one thing. The address you want.
-The sender address is the account. No form fields beyond that.
-Everything else comes later. One question at a time by email.
-Purpose first. Then reply style. Then anything else needed.
-The draft builder treats missing fields as follow-up questions,
-not as blockers. A request with only an address still gets a draft.

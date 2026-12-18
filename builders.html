@@ -96,8 +96,9 @@ th,td{text-align:left;padding:.5rem .4rem;border-bottom:1px solid var(--line);ve
 <h2 id="request">Get your ai@</h2>
 <p>One question. What address do you want?</p>
 <label for="rAddr">Address you want</label>
-<input type="text" id="rAddr" placeholder="e.g. ai+yourname@modern.business">
-<p><a class="btn" id="rSend" href="#">Request this address</a></p>
+<input type="text" id="rAddr" placeholder="sam" autocomplete="off">
+<p class="small" id="rNote" aria-live="polite">Just a name works. sam becomes ai+sam@modern.business.</p>
+<p><a class="btn" id="rSend" href="#">Create my ai@</a></p>
 <p class="small">That is all we need to start. Your mail app opens with the request written. You press send. We ask the rest later, one question at a time. A person approves every address.</p>
 <p>Prefer plain email? Write to ai@modern.business any time. Subject: Create my ai@. Put the address you want in the first line.</p>
 <h2>Where it stands</h2>
@@ -191,9 +192,44 @@ if(fk){ fk.addEventListener("click",function(){
 })();
 
 (function(){
-var a=document.getElementById("rAddr"),s=document.getElementById("rSend");
-function sync(){ if(!s) return; s.href="mailto:ai@modern.business?subject="+encodeURIComponent("Create my ai@")+"&body="+encodeURIComponent("Address wanted: "+(a?a.value:"")); }
-if(a){ a.addEventListener("input",sync); } sync();
+var RESERVED=["ai","admin","support","abuse","postmaster","joe","modern"];
+var TAKEN=["demo","directory"];
+function resolveAddress(raw){
+  var v=String(raw||"").trim().toLowerCase();
+  if(!v) return {ok:false,msg:"Type a name to start. Just a name works."};
+  if(/\s/.test(v)) return {ok:false,msg:"No spaces. Try a hyphen."};
+  var name=null, own=null, m;
+  if((m=v.match(/^ai\+([a-z0-9-]+)@modern\.business$/))) name=m[1];
+  else if((m=v.match(/^([a-z0-9-]+)@modern\.business$/))) name=m[1];
+  else if((m=v.match(/^ai\+([a-z0-9-]+)$/))) name=m[1];
+  else if((m=v.match(/^([a-z0-9-]+)$/))) name=m[1];
+  else if((m=v.match(/^([a-z0-9-]+)@([a-z0-9.-]+\.[a-z]{2,})$/))) own=v;
+  else return {ok:false,msg:"Use letters numbers and hyphens. No spaces."};
+  if(own) return {ok:true,address:own,msg:"You are asking for "+own+". That is your own domain. We will walk you through setup."};
+  if(name.length<3) return {ok:false,msg:"A little longer. At least 3 characters."};
+  if(name.length>30) return {ok:false,msg:"A little shorter. At most 30 characters."};
+  if(!/^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/.test(name)) return {ok:false,msg:"Start and end with a letter or number."};
+  if(RESERVED.indexOf(name)>=0) return {ok:false,msg:"That name is reserved. Try adding a word."};
+  if(TAKEN.indexOf(name)>=0) return {ok:false,msg:"That name is taken. Try adding a word."};
+  var addr="ai+"+name+"@modern.business";
+  return {ok:true,address:addr,msg:"You are asking for "+addr+"."};
+}
+var a=document.getElementById("rAddr"), s=document.getElementById("rSend"), n=document.getElementById("rNote");
+function sync(){
+  if(!s) return;
+  var r=resolveAddress(a?a.value:"");
+  if(n) n.textContent=r.msg;
+  if(r.ok){
+    s.href="mailto:ai@modern.business?subject="+encodeURIComponent("Create my ai@")+"&body="+encodeURIComponent("Address wanted: "+r.address+"\n\nThat is all for now. Ask me the rest one question at a time.");
+    s.removeAttribute("aria-disabled");
+  } else {
+    s.href="#";
+    s.setAttribute("aria-disabled","true");
+  }
+}
+if(a){ a.addEventListener("input",sync); a.addEventListener("keydown",function(e){ if(e.key==="Enter"){ e.preventDefault(); if(s && s.getAttribute("aria-disabled")!=="true") s.click(); else sync(); } }); }
+if(s){ s.addEventListener("click",function(e){ if(s.getAttribute("aria-disabled")==="true"){ e.preventDefault(); sync(); if(a) a.focus(); } }); }
+sync();
 })();
 </script>
 </body>

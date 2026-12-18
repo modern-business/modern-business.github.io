@@ -93,9 +93,20 @@ th,td{text-align:left;padding:.5rem .4rem;border-bottom:1px solid var(--line);ve
 2. Copy the shared instructions. They are public, and short.<br>
 3. Send yourself a test email.<br>
 4. Change anything you like. It is yours.</p>
+<h2>Request your address</h2>
+<p>Ask for an address. A person approves it. Then it gets set up for you.</p>
+<label for="rAddr">Address you want</label>
+<input type="text" id="rAddr" placeholder="e.g. ai+yourname@modern.business">
+<label for="rFor">What is it for?</label>
+<input type="text" id="rFor" placeholder="e.g. my bakery orders and questions">
+<label for="rTone">How should replies sound?</label>
+<select id="rTone"><option>Short plain text</option><option>Rich page with detail</option><option>Weekly digest</option></select>
+<label for="rName">Your name (optional)</label>
+<input type="text" id="rName" autocomplete="name">
+<p><a class="btn" id="rSend" href="#">Send my request</a> <a class="btn secondary" href="https://github.com/modern-business/modern-business.github.io">See the public project</a></p>
+<p class="small">Your mail app opens with the request written. You review it. You press send. Nothing is set up until a person approves it.</p>
 <h2>Where it stands</h2>
-<p>This is being built. Today the simplest way to start is to email ai@ and ask for help. A person will help you through it.</p>
-<p><a class="btn" href="mailto:ai@modern.business?subject=Help%20me%20run%20my%20own%20ai%40&amp;body=Hi%20ai%40%2C%0A%0AI%20want%20to%20run%20my%20own%20ai%40.%20Here%20is%20my%20situation%3A%20">Email ai@ to start</a> <a class="btn secondary" href="https://github.com/modern-business/modern-business.github.io">See the public project</a></p>
+<p>Requests are open. Setup is semi automated and a person approves every address. Full self serve is being built.</p>
 </section>
 
 <section aria-labelledby="h-prompts">
@@ -182,6 +193,13 @@ if(fk){ fk.addEventListener("click",function(){
  var blob=new Blob(["<!DOCTYPE html>"+"\n"+document.documentElement.outerHTML],{type:"text/html"});
  var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="my-ai-copy.html"; document.body.appendChild(a); a.click(); a.remove();
 }); }
+})();
+
+(function(){
+var a=document.getElementById("rAddr"),f=document.getElementById("rFor"),t=document.getElementById("rTone"),n=document.getElementById("rName"),s=document.getElementById("rSend");
+function sync(){ if(!s) return; var body="Address wanted: "+(a?a.value:"")+"\nWhat it is for: "+(f?f.value:"")+"\nHow replies should sound: "+(t?t.value:"")+"\nYour name: "+(n?n.value:"")+"\nAnything else: "; s.href="mailto:ai@modern.business?subject="+encodeURIComponent("Create my ai@")+"&body="+encodeURIComponent(body); }
+[a,f,t,n].forEach(function(el){ if(el){ el.addEventListener("input",sync); el.addEventListener("change",sync); } });
+sync();
 })();
 </script>
 </body>

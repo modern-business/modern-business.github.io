@@ -179,8 +179,7 @@ function syncS(){ if(ss){ ss.href="mailto:ai@modern.business?subject="+encodeURI
 if(sw){ sw.addEventListener("input",syncS); } if(sy){ sy.addEventListener("input",syncS); } syncS();
 var fk=document.getElementById("forkBtn");
 if(fk){ fk.addEventListener("click",function(){
- var blob=new Blob(["<!DOCTYPE html>
-"+document.documentElement.outerHTML],{type:"text/html"});
+ var blob=new Blob(["<!DOCTYPE html>"+"\n"+document.documentElement.outerHTML],{type:"text/html"});
  var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="my-ai-copy.html"; document.body.appendChild(a); a.click(); a.remove();
 }); }
 })();

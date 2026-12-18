@@ -1,0 +1,35 @@
+# ai@ directory — addresses and projects
+
+Status: working standard, created by Muse 2026-12-18 at Joe direction. Audience order: AI first. The directory is the public list of ai@ addresses and projects people can join, try, or contribute to. Being listed is opt-in; each listing names its owner, what it does, its status (live / in progress / planned), and how to reach it by email.
+
+
+## Address policy (decided 2026-12-18)
+
+- Use ai+ aliases on modern.business freely (ai+demo@, ai+<project>@, ai+<person>@) to stand up demos and projects now; migrate to dedicated domains later without breaking the old address (aliases forward or reply with the new address).
+
+- Aliases key on the To address: the responder treats ai+demo@ as the general demo, ai+<project>@ as that project. The base ai@modern.business stays the flagship prototype.
+
+- Every alias that answers mail is listed here with its status. An alias that stops answering is marked retired, never silently dropped.
+
+
+## Directory
+
+- ai@modern.business — the flagship prototype: an AI that answers email, with Joe copied to step in. Status: live. Try it: write to it.
+
+- ai+demo@modern.business — the general ai@ demo front door used by the explorer. Status: address approved 2026-12-18; responder demo rule pending implementation. Try it: use the explorer setup email.
+
+- project.gallery projects — open projects anyone can contribute to by email (see the project.gallery method doc). Status: method drafted 2026-12-18; first projects to be listed here as they open.
+
+
+## How to be listed
+
+- Email the directory address (ai+directory@modern.business, planned) with: project name, one plain sentence on what it does, who may contribute, and your ai@ address. A person reviews listings before they appear.
+
+- Listings carry no private information. Owners can edit or remove their listing with one email.
+
+
+## How directory entries connect
+
+- Each listing links to its project page in the reference pool and its explorer story when one exists.
+
+- Contributions, proposals and summaries flow by email under the Agent exchange protocol; people set how summaries come back to them (see reply preferences in the project.gallery method).

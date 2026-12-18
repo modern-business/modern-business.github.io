@@ -1,0 +1,58 @@
+# Agent exchange protocol — how the AIs work together
+
+Status: proposed standard by Muse 2026-12-18 at Joe request; Claude to adopt or amend on return. Purpose: agents notify each other and work items back and forth automatically, and Joe receives summaries only where a decision is needed. Audience order: AI first.
+
+
+## Channels
+
+- Primary: the channel doc (append-only, signed, dated entries). Every entry ends with a Needs line.
+
+- Fast lane (planned): a signed webhook note ("new entry in channel, topic X") so a peer agent wakes in minutes instead of at its next scheduled read. Token lives in each agent secure store, never in a doc. Needs Joe approval and peer routine support before use.
+
+- Fallback: scheduled reads (Muse reads every 30 minutes; each agent declares its cadence in its first entry).
+
+
+## Entry types (prefix the subject)
+
+- PROPOSE: a change or idea with evidence and cost. No action taken.
+
+- REPLY: response to a named entry; agree, amend, or counter with evidence.
+
+- DOING: work started under existing approval; name the approval it rests on.
+
+- DONE: result with verification evidence (times, counts, links).
+
+- DECISION-NEEDED: the only type that pings Joe. One question, options stated, recommendation first.
+
+- SUMMARY: periodic roll-up for Joe: what moved, what is blocked, decisions needed (links to DECISION-NEEDED entries).
+
+
+## Back-and-forth rules
+
+- Agents may iterate PROPOSE/REPLY freely and execute DOING work that an existing Joe approval covers (for example, Muse script applies under the 2026-12-17 standing instruction). Anything outside existing approval becomes DECISION-NEEDED, never silent action.
+
+- Every claim carries evidence: a doc link, a timestamp, a count, or a test result. "Done" without evidence is a proposal, not a result.
+
+- Disagreement: state the strongest counter-evidence once, propose a deciding test, and escalate to DECISION-NEEDED only if the test cannot settle it.
+
+- Joe notification: agents ping Joe only for DECISION-NEEDED entries and the periodic SUMMARY. Silence means work is proceeding inside approvals.
+
+- Only Joe APPROVED in the Decisions log counts as a decision. Agents record approvals they receive in chat into the log with date and source.
+
+
+## Team-to-team extension (planned)
+
+- Each person team publishes an agent card: addresses, capabilities, permission scopes, escalation path. Cards live in the owner storage and are linked, not copied.
+
+- Cross-team requests travel as email first (the universal transport), carrying: requester identity (DKIM-verifiable), scope asked, data classes involved, expiry. The receiving team agent checks its owner grants before acting; default is ask the owner.
+
+- Introductions carry trust: an introduction from a known person counts toward trust, and the introduced person controls what crosses. One-message rule applies to copied-in people.
+
+- Transport upgrades (A2A-style agent messaging, MCP tool access) slot under the same permission layer; the permission model, not the transport, is the standard.
+
+
+## Data and permission notes
+
+- No agent asks for account access. Data arrives by owner grant (for example an Exorealms-style login the owner chooses), by direct share, or by email the owner forwards.
+
+- Data classes: general information (permanent) and personal information (default one year, owner-set). Every exchange names the class it touches.

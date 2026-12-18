@@ -46,8 +46,8 @@ html.dark .live,html.dark .progress,html.dark .planned{color:#0b1220}
 nav.top{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;justify-content:space-between;padding:.6rem 0;border-bottom:1px solid var(--line)}
 nav.top .links a{margin-right:1rem;font-weight:600;text-decoration:none}
 .toolbar button{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:.35rem .8rem;font-size:.95rem;cursor:pointer;margin-left:.35rem}
-.lanes{display:grid;grid-template-columns:1fr;gap:.8rem}
-@media(min-width:640px){.lanes{grid-template-columns:1fr 1fr}}
+.pair{display:grid;grid-template-columns:1fr;gap:.8rem}
+@media(min-width:640px){.pair{grid-template-columns:1fr 1fr}}
 .lane h3{margin-top:0}
 .steps{counter-reset:step}
 .step{display:none}.step.active{display:block}
@@ -175,9 +175,7 @@ if(grid){
  });
 }
 var sw=document.getElementById("sWhat"), sy=document.getElementById("sWhy"), ss=document.getElementById("sSend");
-function syncS(){ if(ss){ ss.href="mailto:ai@modern.business?subject="+encodeURIComponent("Site change proposal")+"&body="+encodeURIComponent("What should change: "+(sw?sw.value:"")+"
-
-Why: "+(sy?sy.value:"")); } }
+function syncS(){ if(ss){ ss.href="mailto:ai@modern.business?subject="+encodeURIComponent("Site change proposal")+"&body="+encodeURIComponent("What should change: "+(sw?sw.value:"")+"\n\nWhy: "+(sy?sy.value:"")); } }
 if(sw){ sw.addEventListener("input",syncS); } if(sy){ sy.addEventListener("input",syncS); } syncS();
 var fk=document.getElementById("forkBtn");
 if(fk){ fk.addEventListener("click",function(){

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run your own ai@</title>
+<meta name="description" content="An ai@ is an email address, an AI you already use, and a place to keep your files. You choose all three.">
+<link rel="canonical" href="https://modern-business.github.io/builders.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ai@">
+<meta property="og:title" content="Run your own ai@">
+<meta property="og:description" content="An ai@ is an email address, an AI you already use, and a place to keep your files. You choose all three.">
+<meta property="og:url" content="https://modern-business.github.io/builders.html">
+<meta property="og:image" content="https://modern-business.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ai@ — What do you want to create? An email assistant anyone can run.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Run your own ai@">
+<meta name="twitter:description" content="An ai@ is an email address, an AI you already use, and a place to keep your files. You choose all three.">
+<meta name="twitter:image" content="https://modern-business.github.io/og-image.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<meta name="theme-color" content="#1d4ed8">
+<style>
+:root{--bg:#ffffff;--fg:#1a1d21;--muted:#5a626d;--card:#f4f6f8;--line:#d8dee6;--accent:#2563eb;--accentfg:#ffffff;--ok:#15803d;--warn:#b45309;--plan:#6d28d9;--radius:14px;--fs:1.125rem}
+html.dark{--bg:#12151a;--fg:#eef1f5;--muted:#a7b0bc;--card:#1c2129;--line:#333c48;--accent:#60a5fa;--accentfg:#0b1220;--ok:#4ade80;--warn:#fbbf24;--plan:#c4b5fd}
+html.big{--fs:1.35rem}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:var(--fs);line-height:1.6}
+main{max-width:46rem;margin:0 auto;padding:1rem 1.1rem 4rem}
+h1{font-size:2.1rem;line-height:1.2;margin:.4rem 0}
+h2{font-size:1.45rem;margin:2.4rem 0 .5rem;border-top:2px solid var(--line);padding-top:1.4rem}
+h3{font-size:1.15rem;margin:1.2rem 0 .3rem}
+p{margin:.5rem 0}
+a{color:var(--accent)}
+.lede{font-size:1.25rem;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.1rem;margin:.8rem 0}
+.btn{display:inline-block;background:var(--accent);color:var(--accentfg);border:none;border-radius:999px;padding:.65rem 1.3rem;font-size:1.05rem;font-weight:600;cursor:pointer;text-decoration:none;margin:.25rem .35rem .25rem 0}
+.btn.secondary{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+input[type=text],textarea,select{width:100%;padding:.7rem .8rem;font-size:1.05rem;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);margin:.3rem 0 .8rem;font-family:inherit}
+label{font-weight:600;display:block;margin-top:.6rem}
+.badge{display:inline-block;font-size:.8rem;font-weight:700;border-radius:999px;padding:.12rem .6rem;vertical-align:middle;margin-left:.4rem}
+.live{background:var(--ok);color:#fff}.progress{background:var(--warn);color:#fff}.planned{background:var(--plan);color:#fff}.decision{background:transparent;border:2px solid var(--warn);color:var(--warn)}
+html.dark .live,html.dark .progress,html.dark .planned{color:#0b1220}
+nav.top{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;justify-content:space-between;padding:.6rem 0;border-bottom:1px solid var(--line)}
+nav.top .links a{margin-right:1rem;font-weight:600;text-decoration:none}
+.toolbar button{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:.35rem .8rem;font-size:.95rem;cursor:pointer;margin-left:.35rem}
+.lanes{display:grid;grid-template-columns:1fr;gap:.8rem}
+@media(min-width:640px){.lanes{grid-template-columns:1fr 1fr}}
+.lane h3{margin-top:0}
+.steps{counter-reset:step}
+.step{display:none}.step.active{display:block}
+.stepnum{font-weight:700;color:var(--accent)}
+.progressbar{height:10px;background:var(--card);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:.6rem 0}
+.progressbar>div{height:100%;background:var(--accent);width:0%;transition:width .3s}
+.mail{border:1px solid var(--line);border-radius:12px;padding:.8rem .95rem;margin:.6rem 0;background:var(--bg)}
+.mail .meta{font-size:.92rem;color:var(--muted);border-bottom:1px dashed var(--line);padding-bottom:.35rem;margin-bottom:.45rem}
+.mail .meta b{color:var(--fg)}
+.mail.you{border-left:6px solid var(--accent)}
+.mail.ai{border-left:6px solid var(--ok)}
+.hidden{display:none}
+table{width:100%;border-collapse:collapse;margin:.6rem 0}
+th,td{text-align:left;padding:.5rem .4rem;border-bottom:1px solid var(--line);vertical-align:top}
+.small{font-size:.95rem;color:var(--muted)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:.5rem;top:.5rem;background:var(--accent);color:var(--accentfg);padding:.5rem 1rem;border-radius:8px;z-index:10}
+.fbnote{width:100%}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{nav.top,.toolbar,.btn{display:none}body{font-size:12pt}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
+<nav class="top" aria-label="Main">
+  <span class="links"><a href="index.html"><strong>ai@</strong></a><a href="builders.html">Run your own</a><a href="example.html">Example</a></span>
+  <span class="toolbar">
+    <button id="themeBtn" type="button">Dark</button>
+    <button id="bigBtn" type="button">Bigger text</button>
+  </span>
+</nav>
+
+<section aria-labelledby="h1">
+<h1 id="h1">Run your own ai@</h1>
+<p class="lede">An ai@ is three things you choose: an email address, an AI you already use, and a place to keep your files. Nothing ties you to us.</p>
+<h2>What you need</h2>
+<p>- An email address you control. A new one is fine.<br>
+- An AI you already use, or ask and we will suggest one.<br>
+- A place for your files: a folder, a drive, or a repository.</p>
+<h2>Four steps</h2>
+<p>1. Pick the address and the AI.<br>
+2. Copy the shared instructions. They are public, and short.<br>
+3. Send yourself a test email.<br>
+4. Change anything you like. It is yours.</p>
+<h2>Where it stands</h2>
+<p>This is being built. Today the simplest way to start is to email ai@ and ask for help setting up your own. A person will help you through it.</p>
+<p><a class="btn" href="mailto:ai@modern.business?subject=Help%20me%20run%20my%20own%20ai%40&amp;body=Hi%20ai%40%2C%0A%0AI%20want%20to%20run%20my%20own%20ai%40.%20Here%20is%20my%20situation%3A%20">Email ai@ to start</a> <a class="btn secondary" href="https://github.com/modern-business/modern-business.github.io">See the public project</a></p>
+</section>
+
+<section aria-labelledby="h-prompts">
+<h2 id="h-prompts">One-prompt library</h2>
+<p>Small jobs for ai@ or any AI. Copy one, fill the brackets, paste or email it.</p>
+<div id="promptGrid"></div>
+</section>
+
+<section aria-labelledby="h-dir">
+<h2 id="h-dir">The ai@ directory</h2>
+<table>
+<thead><tr><th scope="col">Address</th><th scope="col">Status</th><th scope="col">What it is</th></tr></thead>
+<tbody>
+<tr><td>ai@modern.business</td><td><span class="badge live">Live</span></td><td>The first ai@: an AI that answers email, with a person copied to step in.</td></tr>
+<tr><td>ai+demo@modern.business</td><td><span class="badge progress">Being built</span></td><td>A general demo front door.</td></tr>
+<tr><td>project.gallery projects</td><td><span class="badge planned">Planned</span></td><td>Open projects anyone can contribute to by email.</td></tr>
+</tbody></table>
+</section>
+
+<section aria-labelledby="h-builders">
+<h2 id="h-builders">For builders</h2>
+<p>- The shared instructions, free to copy and improve.<br>
+- A short checklist: which AI, which channels, where files live.<br>
+- A way to send improvements back, credited to you.<br>
+- One example of what people build on ai@: <a href="https://modern.business">modern.business</a>.</p>
+<h3>Suggest a change</h3>
+<label for="sWhat">What should change?</label>
+<input type="text" id="sWhat">
+<label for="sWhy">Why?</label>
+<input type="text" id="sWhy">
+<p><a class="btn" id="sSend" href="#">Send proposal by email</a>
+<button class="btn secondary" id="forkBtn" type="button">Download my copy (fork)</button></p>
+</section>
+
+<footer>
+<p class="small">Free and open. These pages make no network calls and do not track you. A business built on ai@: <a href="https://modern.business">modern.business</a>.</p>
+</footer>
+</main>
+<script>
+(function(){
+var root=document.documentElement;
+try{ var t=localStorage.getItem("ai-theme"); if(t){root.setAttribute("data-theme",t);} else if(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches){root.setAttribute("data-theme","dark");} }catch(e){}
+var tb=document.getElementById("themeBtn");
+function syncTheme(){ if(tb){ tb.textContent = root.getAttribute("data-theme")==="dark" ? "Light" : "Dark"; } }
+if(tb){ tb.addEventListener("click",function(){ var d=root.getAttribute("data-theme")==="dark"; root.setAttribute("data-theme", d?"light":"dark"); try{localStorage.setItem("ai-theme", d?"light":"dark");}catch(e){} syncTheme(); }); }
+syncTheme();
+var bb=document.getElementById("bigBtn");
+if(bb){ bb.addEventListener("click",function(){ document.body.classList.toggle("big"); }); }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+window.__esc=esc;
+})();
+
+(function(){
+var PROMPTS=[
+{title:"Business reality check",body:"I run [business]. Here are my numbers: [paste]. Tell me the three things most likely to hurt me this quarter, and one small test for each."},
+{title:"Form translator",body:"Here is a form I do not understand: [paste]. Explain each question in plain words and tell me what documents I need."},
+{title:"Receipt wrangler",body:"Here are receipts: [paste or forward]. Make a clean list: date, who, amount, what for. Flag anything that looks like a duplicate."},
+{title:"Subscription audit",body:"Here are my subscriptions: [paste]. Which renew soon, which overlap, and what would I save by cancelling the three I use least?"},
+{title:"Meeting to actions",body:"Here are my meeting notes: [paste]. Give me decisions, owners, and due dates. Keep it under 15 lines."},
+{title:"Weekly reflection",body:"Here is my week: [paste]. What went well, what drained me, and one small change for next week?"},
+{title:"Texting-approval coach",body:"I want to text my customers. Here is my situation: [paste]. What approvals do I need, and what should my first message say?"},
+{title:"Teach me like I am busy",body:"Explain [topic] in five short lines, then give me one example from my life: [detail]."}
+];
+var grid=document.getElementById("promptGrid");
+if(grid){
+ PROMPTS.forEach(function(p){
+  var card=document.createElement("div"); card.className="card";
+  var h=document.createElement("h3"); h.textContent=p.title; card.appendChild(h);
+  var pre=document.createElement("p"); pre.className="small"; pre.textContent=p.body; card.appendChild(pre);
+  var cp=document.createElement("button"); cp.type="button"; cp.className="btn secondary"; cp.textContent="Copy prompt";
+  cp.addEventListener("click",function(){ if(navigator.clipboard){ navigator.clipboard.writeText(p.body); } cp.textContent="Copied"; setTimeout(function(){cp.textContent="Copy prompt";},1500); });
+  card.appendChild(cp);
+  var em=document.createElement("a"); em.className="btn secondary"; em.textContent="Email it to ai@";
+  em.href="mailto:ai@modern.business?subject="+encodeURIComponent(p.title)+"&body="+encodeURIComponent(p.body);
+  card.appendChild(document.createTextNode(" ")); card.appendChild(em);
+  grid.appendChild(card);
+ });
+}
+var sw=document.getElementById("sWhat"), sy=document.getElementById("sWhy"), ss=document.getElementById("sSend");
+function syncS(){ if(ss){ ss.href="mailto:ai@modern.business?subject="+encodeURIComponent("Site change proposal")+"&body="+encodeURIComponent("What should change: "+(sw?sw.value:"")+"
+
+Why: "+(sy?sy.value:"")); } }
+if(sw){ sw.addEventListener("input",syncS); } if(sy){ sy.addEventListener("input",syncS); } syncS();
+var fk=document.getElementById("forkBtn");
+if(fk){ fk.addEventListener("click",function(){
+ var blob=new Blob(["<!DOCTYPE html>
+"+document.documentElement.outerHTML],{type:"text/html"});
+ var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="my-ai-copy.html"; document.body.appendChild(a); a.click(); a.remove();
+}); }
+})();
+</script>
+</body>
+</html>

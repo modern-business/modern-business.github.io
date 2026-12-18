@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ai@ — an email assistant anyone can run</title>
+<meta name="description" content="Type what you want to create. ai@ helps you build it by email — no account, no password. Your data stays yours.">
+<style>
+:root{--bg:#ffffff;--fg:#1a1d21;--muted:#5a626d;--card:#f4f6f8;--line:#d8dee6;--accent:#2563eb;--accentfg:#ffffff;--ok:#15803d;--warn:#b45309;--plan:#6d28d9;--radius:14px;--fs:1.125rem}
+html.dark{--bg:#12151a;--fg:#eef1f5;--muted:#a7b0bc;--card:#1c2129;--line:#333c48;--accent:#60a5fa;--accentfg:#0b1220;--ok:#4ade80;--warn:#fbbf24;--plan:#c4b5fd}
+html.big{--fs:1.35rem}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:var(--fs);line-height:1.6}
+main{max-width:46rem;margin:0 auto;padding:1rem 1.1rem 4rem}
+h1{font-size:2.1rem;line-height:1.2;margin:.4rem 0}
+h2{font-size:1.45rem;margin:2.4rem 0 .5rem;border-top:2px solid var(--line);padding-top:1.4rem}
+h3{font-size:1.15rem;margin:1.2rem 0 .3rem}
+p{margin:.5rem 0}
+a{color:var(--accent)}
+.lede{font-size:1.25rem;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.1rem;margin:.8rem 0}
+.btn{display:inline-block;background:var(--accent);color:var(--accentfg);border:none;border-radius:999px;padding:.65rem 1.3rem;font-size:1.05rem;font-weight:600;cursor:pointer;text-decoration:none;margin:.25rem .35rem .25rem 0}
+.btn.secondary{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+input[type=text],textarea,select{width:100%;padding:.7rem .8rem;font-size:1.05rem;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);margin:.3rem 0 .8rem;font-family:inherit}
+label{font-weight:600;display:block;margin-top:.6rem}
+.badge{display:inline-block;font-size:.8rem;font-weight:700;border-radius:999px;padding:.12rem .6rem;vertical-align:middle;margin-left:.4rem}
+.live{background:var(--ok);color:#fff}.progress{background:var(--warn);color:#fff}.planned{background:var(--plan);color:#fff}.decision{background:transparent;border:2px solid var(--warn);color:var(--warn)}
+html.dark .live,html.dark .progress,html.dark .planned{color:#0b1220}
+nav.top{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;justify-content:space-between;padding:.6rem 0;border-bottom:1px solid var(--line)}
+nav.top .links a{margin-right:1rem;font-weight:600;text-decoration:none}
+.toolbar button{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:.35rem .8rem;font-size:.95rem;cursor:pointer;margin-left:.35rem}
+.lanes{display:grid;grid-template-columns:1fr;gap:.8rem}
+@media(min-width:640px){.lanes{grid-template-columns:1fr 1fr}}
+.lane h3{margin-top:0}
+.steps{counter-reset:step}
+.step{display:none}.step.active{display:block}
+.stepnum{font-weight:700;color:var(--accent)}
+.progressbar{height:10px;background:var(--card);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:.6rem 0}
+.progressbar>div{height:100%;background:var(--accent);width:0%;transition:width .3s}
+.mail{border:1px solid var(--line);border-radius:12px;padding:.8rem .95rem;margin:.6rem 0;background:var(--bg)}
+.mail .meta{font-size:.92rem;color:var(--muted);border-bottom:1px dashed var(--line);padding-bottom:.35rem;margin-bottom:.45rem}
+.mail .meta b{color:var(--fg)}
+.mail.you{border-left:6px solid var(--accent)}
+.mail.ai{border-left:6px solid var(--ok)}
+.hidden{display:none}
+table{width:100%;border-collapse:collapse;margin:.6rem 0}
+th,td{text-align:left;padding:.5rem .4rem;border-bottom:1px solid var(--line);vertical-align:top}
+.small{font-size:.95rem;color:var(--muted)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:.5rem;top:.5rem;background:var(--accent);color:var(--accentfg);padding:.5rem 1rem;border-radius:8px;z-index:10}
+.fbnote{width:100%}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{nav.top,.toolbar,.btn{display:none}body{font-size:12pt}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
+<nav class="top" aria-label="Main">
+  <span class="links"><a href="index.html">The app</a><a href="story.html">The story</a><a href="walkthrough.html">Walkthrough</a></span>
+  <span class="toolbar">
+    <button id="themeBtn" type="button">Dark</button>
+    <button id="bigBtn" type="button">Bigger text</button>
+    <button id="fbBtn" type="button" aria-pressed="false">Feedback mode</button>
+  </span>
+</nav>
+
+<section id="start" aria-labelledby="h-start">
+<p class="small" style="font-weight:700;color:var(--accent);margin-bottom:0">AI@ — AN EMAIL ASSISTANT ANYONE CAN RUN</p>
+<h1 id="h-start">What do you want to create?</h1>
+<p class="lede">Type it. ai@ helps you build it by email — no account, no password, no app to install. New here? <a href="story.html">Read the story first</a> (2 minutes) or take the <a href="walkthrough.html">guided walkthrough</a>.</p>
+<label for="goal">I want to…</label>
+<input type="text" id="goal" placeholder="e.g. start a small business, find a babysitter, clean up my subscriptions" autocomplete="off">
+<div id="startResult" class="card hidden" aria-live="polite"></div>
+<p class="small">Not sure? Tap one:</p>
+<p>
+<button class="btn secondary pick" type="button" data-goal="start a small business">Start a business</button>
+<button class="btn secondary pick" type="button" data-goal="get approved to text my customers">Text my customers</button>
+<button class="btn secondary pick" type="button" data-goal="find a local babysitter">Find a babysitter</button>
+<button class="btn secondary pick" type="button" data-goal="clean up my subscriptions">Clean up subscriptions</button>
+<button class="btn secondary pick" type="button" data-goal="keep a journal by email">Journal by email</button>
+</p>
+</section>
+
+<section id="demo" aria-labelledby="h-demo">
+<h2 id="h-demo">Your starter pack</h2>
+<p>Three quick choices and you leave with a ready-to-send first email and a personal blueprint you own.</p>
+<div class="progressbar" aria-hidden="true"><div id="demoBar"></div></div>
+<div class="steps" id="demoSteps">
+<div class="step active" data-step="1">
+<p><span class="stepnum">Step 1 of 3 — Pick a starting point</span></p>
+<p>
+<button class="btn secondary dPick" type="button" data-d="business">Start a business</button>
+<button class="btn secondary dPick" type="button" data-d="babysitter">Find a babysitter</button>
+<button class="btn secondary dPick" type="button" data-d="subscriptions">Clean up subscriptions</button>
+<button class="btn secondary dPick" type="button" data-d="journal">Journal by email</button>
+</p>
+<div id="threadBox"></div>
+<p><button class="btn" id="threadNext" type="button">Show next email</button></p>
+</div>
+<div class="step" data-step="2">
+<p><span class="stepnum">Step 2 of 3 — Make it yours</span></p>
+<label for="dName">Your name (optional)</label>
+<input type="text" id="dName" autocomplete="name">
+<label for="dDetail">One detail about your situation</label>
+<input type="text" id="dDetail" placeholder="e.g. selling pickles at farmers markets">
+<label for="dFormat">How ai@ replies to you</label>
+<select id="dFormat"><option>Short plain text</option><option>Rich page with detail</option><option>Weekly digest</option><option>Voice note</option></select>
+<label for="dFreq">How often</label>
+<select id="dFreq"><option>As things happen</option><option>Daily</option><option>Weekly</option></select>
+</div>
+<div class="step" data-step="3">
+<p><span class="stepnum">Step 3 of 3 — Your output</span></p>
+<label for="dOut">Your first email</label>
+<textarea id="dOut" rows="9"></textarea>
+<p><a class="btn" id="dSend" href="#">Open in my mail app</a>
+<button class="btn secondary" id="dCopy" type="button">Copy email</button>
+<button class="btn secondary" id="dBlueprint" type="button">Download my blueprint</button></p>
+<p class="small">The demo address is being built <span class="badge progress">Being built</span> — your blueprint works with any AI today. Keep copies: on this device, downloaded, emailed to yourself.</p>
+</div>
+</div>
+<p><button class="btn secondary" id="demoBack" type="button" disabled>Back</button>
+<button class="btn" id="demoNext" type="button">Continue</button></p>
+</section>
+
+<section id="more" aria-labelledby="h-more">
+<h2 id="h-more">Use it now</h2>
+<h3>One-prompt library</h3>
+<p>Small jobs for ai@ or any AI. Copy one, fill the brackets, paste or email it.</p>
+<div id="promptGrid"></div>
+<h3>The ai@ directory</h3>
+<table>
+<thead><tr><th scope="col">Address</th><th scope="col">Status</th><th scope="col">What it is</th></tr></thead>
+<tbody>
+<tr><td>ai@modern.business</td><td><span class="badge live">Live</span></td><td>The flagship: an AI that answers email, with a person copied to step in.</td></tr>
+<tr><td>ai+demo@modern.business</td><td><span class="badge progress">Being built</span></td><td>The general demo front door this app emails.</td></tr>
+<tr><td>project.gallery projects</td><td><span class="badge planned">Planned</span></td><td>Open projects anyone can contribute to by email.</td></tr>
+</tbody></table>
+<h3>Suggest a change</h3>
+<label for="sWhat">What should change?</label>
+<input type="text" id="sWhat">
+<label for="sWhy">Why?</label>
+<input type="text" id="sWhy">
+<p><a class="btn" id="sSend" href="#">Send proposal by email</a>
+<button class="btn secondary" id="forkBtn" type="button">Download my copy (fork)</button></p>
+</section>
+
+<section id="feedback" class="hidden" aria-labelledby="h-feedback">
+<h2 id="h-feedback">Your feedback</h2>
+<p>Feedback mode is on: a note box appears under each section. Send it all at once — it is reviewed in one pass and credited in the contribution ledger.</p>
+<label for="fbAll">All feedback (collected)</label>
+<textarea id="fbAll" rows="8" readonly></textarea>
+<p><a class="btn" id="fbSend" href="#">Send all feedback by email</a>
+<button class="btn secondary" id="fbCopy" type="button">Copy feedback</button></p>
+</section>
+
+<footer>
+<p class="small">ai@ is free and open. These pages make no network calls and track nothing; what you type stays on your device until you choose to send it. <a href="index.html">The app</a> · <a href="story.html">The story</a> · <a href="walkthrough.html">Walkthrough</a></p>
+</footer>
+</main>
+<script>
+(function(){
+"use strict";
+var DEMO="ai+demo@modern.business";
+function mailto(subject, body){ return "mailto:"+DEMO+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body); }
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+
+// Theme + text size
+var root=document.documentElement;
+function setTheme(dark){ root.classList.toggle("dark",dark); document.getElementById("themeBtn").textContent=dark?"Light":"Dark"; try{localStorage.setItem("ai-theme",dark?"dark":"light");}catch(e){} }
+var savedTheme=null; try{savedTheme=localStorage.getItem("ai-theme");}catch(e){}
+setTheme(savedTheme? savedTheme==="dark" : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches));
+document.getElementById("themeBtn").addEventListener("click",function(){ setTheme(!root.classList.contains("dark")); });
+document.getElementById("bigBtn").addEventListener("click",function(){ root.classList.toggle("big"); });
+
+// Type-to-start
+var goalEl=document.getElementById("goal"), resEl=document.getElementById("startResult");
+function showStart(){
+  var g=goalEl.value.trim(); if(!g){ resEl.classList.add("hidden"); return; }
+  resEl.classList.remove("hidden");
+  resEl.innerHTML="<p><strong>Great starting point:</strong> "+esc(g)+".</p><p>The guided demo below walks you through exactly this, in five short steps, and ends with a ready-to-send email.</p><p><a class=\"btn\" href=\"#demo\">Start the demo</a> <a class=\"btn secondary\" href=\""+mailto("I want to "+g,"Hi ai@,\n\nI want to "+g+".\n\nPlease help me get started: ask me what you need to know, and tell me the first small step.\n\nThanks!")+"\">Skip ahead: email it now</a></p>";
+}
+goalEl.addEventListener("input",showStart);
+document.querySelectorAll(".pick").forEach(function(b){ b.addEventListener("click",function(){ goalEl.value=b.getAttribute("data-goal"); showStart(); goalEl.focus(); }); });
+
+// Email threads (mockups)
+var THREADS={
+ business:{title:"Starting a small business",badge:"live",msgs:[
+  {who:"you",from:"You",subj:"I want to start a small business",body:"Hi, I make pickles at home and people keep asking to buy them. Where do I even start?"},
+  {who:"ai",from:"ai@",subj:"Re: I want to start a small business",body:"Welcome — that is a great place to start. Three things matter first: (1) your local rules for selling homemade food, (2) a simple price that covers your costs, (3) one place to sell. Tell me your town and roughly what a jar costs you to make, and I will draft a starter checklist. A person is copied here and can step in any time."},
+  {who:"you",from:"You",subj:"Re: I want to start a small business",body:"I am in Ohio. A jar costs me about $3 to make."},
+  {who:"ai",from:"ai@",subj:"Re: I want to start a small business",body:"Here is your starter checklist for Ohio cottage food sales, with sources: [links]. At $3 cost, a $7–8 price is a sane test. Next small step: pick one market day and sell 12 jars. Want me to draft the label text?"}]},
+ babysitter:{title:"Finding a local babysitter",badge:"planned",msgs:[
+  {who:"you",from:"You",subj:"Find me a babysitter for Saturday",body:"We need a sitter Saturday 6–10pm for two kids, ages 4 and 7. We live near the library."},
+  {who:"ai",from:"ai@",subj:"Re: Find me a babysitter for Saturday",body:"I found three sitters nearby who match your rules (background-checked, experience with ages 4–7). I have drafted messages to each — nothing is sent until you approve. Reply with the numbers you like, or tell me what to change."}]},
+ subscriptions:{title:"Subscription cleanup",badge:"planned",msgs:[
+  {who:"you",from:"You",subj:"Clean up my subscriptions",body:"Forwarding three receipts. What am I actually paying for?"},
+  {who:"ai",from:"ai@",subj:"Re: Clean up my subscriptions",body:"From your forwards: 6 active subscriptions, $84/month total. Two look unused (no receipts opened in 90 days). I drafted cancellation emails for those two — approve, edit, or ignore. Nothing is cancelled without your word."}]}
+};
+function renderThread(box, thread, shown){
+  var html="<p><strong>"+esc(thread.title)+"</strong> <span class=\"badge "+thread.badge+"\">"+(thread.badge==="live"?"Live":"Planned")+"</span></p>";
+  for(var i=0;i<shown && i<thread.msgs.length;i++){ var m=thread.msgs[i];
+    html+="<div class=\"mail "+m.who+"\"><div class=\"meta\"><b>"+esc(m.from)+"</b> · "+esc(m.subj)+"</div><p>"+esc(m.body)+"</p></div>"; }
+  box.innerHTML=html;
+}
+// Demo thread player
+var demoKey="business", demoShown=1;
+function demoThread(){ renderThread(document.getElementById("threadBox"), THREADS[demoKey], demoShown);
+  document.getElementById("threadNext").disabled = demoShown>=THREADS[demoKey].msgs.length; }
+document.querySelectorAll(".dPick").forEach(function(b){ b.addEventListener("click",function(){ demoKey=b.getAttribute("data-d"); if(!THREADS[demoKey]) demoKey="business"; demoShown=1; demoThread(); goStep(2); }); });
+document.getElementById("threadNext").addEventListener("click",function(){ demoShown++; demoThread(); });
+demoThread();
+// Example player
+var exKey="business", exShown=1;
+function exThread(){ renderThread(document.getElementById("exBox"), THREADS[exKey], exShown);
+  document.getElementById("exNext").disabled = exShown>=THREADS[exKey].msgs.length; }
+document.querySelectorAll(".exPick").forEach(function(b){ b.addEventListener("click",function(){ exKey=b.getAttribute("data-ex"); exShown=1; exThread(); }); });
+document.getElementById("exNext").addEventListener("click",function(){ exShown++; exThread(); });
+exThread();
+
+// Demo steps
+var step=1, TOTAL=5;
+function goStep(n){ step=Math.max(1,Math.min(TOTAL,n));
+  document.querySelectorAll("#demoSteps .step").forEach(function(s){ s.classList.toggle("active", +s.getAttribute("data-step")===step); });
+  document.getElementById("demoBar").style.width=(step/TOTAL*100)+"%";
+  document.getElementById("demoBack").disabled = step===1;
+  document.getElementById("demoNext").textContent = step===TOTAL? "Start over" : "Continue";
+  if(step===5) buildOutput();
+}
+document.getElementById("demoNext").addEventListener("click",function(){ goStep(step===TOTAL?1:step+1); });
+document.getElementById("demoBack").addEventListener("click",function(){ goStep(step-1); });
+function blueprint(){
+  var name=document.getElementById("dName").value.trim(), detail=document.getElementById("dDetail").value.trim();
+  var fmt=document.getElementById("dFormat").value, freq=document.getElementById("dFreq").value;
+  var goal=(goalEl.value.trim()||THREADS[demoKey].title.toLowerCase());
+  return {name:name, goal:goal, detail:detail, reply_format:fmt, reply_frequency:freq, created:new Date().toISOString().slice(0,10)};
+}
+function buildOutput(){
+  var b=blueprint();
+  var body="Hi ai@,\n\nI want to "+b.goal+"."+(b.detail? "\n\nA bit about my situation: "+b.detail+".":"")+"\n\nPlease reply in this format: "+b.reply_format+", "+b.reply_frequency.toLowerCase()+".\nAsk me what you need to know, and give me the first small step.\n\nThanks!"+(b.name? "\n"+b.name:"");
+  var out=document.getElementById("dOut"); out.value=body;
+  document.getElementById("dSend").href=mailto("Getting started: "+b.goal, body);
+}
+document.getElementById("dOut").addEventListener("input",function(){ document.getElementById("dSend").href=mailto("Getting started", this.value); });
+document.getElementById("dCopy").addEventListener("click",function(){ var t=document.getElementById("dOut"); t.select(); try{navigator.clipboard.writeText(t.value);}catch(e){document.execCommand("copy");} this.textContent="Copied"; var b=this; setTimeout(function(){b.textContent="Copy email";},1500); });
+document.getElementById("dBlueprint").addEventListener("click",function(){
+  var b=blueprint();
+  var text="# My ai@ blueprint\n\n- Name: "+(b.name||"(not given)")+"\n- Goal: "+b.goal+"\n- Detail: "+(b.detail||"(none)")+"\n- Reply format: "+b.reply_format+"\n- Reply frequency: "+b.reply_frequency+"\n- Created: "+b.created+"\n\nKeep copies: on this device, downloaded, and emailed to yourself. This file is yours; ai@ keeps nothing you cannot see.\n";
+  var blob=new Blob([text],{type:"text/markdown"}); var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob); a.download="my-ai-blueprint.md"; a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+});
+goStep(1);
+
+// Prompt library
+var PROMPTS=[
+ {t:"Business reality check",p:"I want to [idea]. Ask me 5 questions, then give me the three biggest risks and the cheapest way to test each."},
+ {t:"Form translator",p:"Explain this form in plain words, line by line, and tell me what happens if I get each line wrong: [paste form text]"},
+ {t:"Receipt wrangler",p:"From these receipts, list what I bought, total per category, and anything that looks like a duplicate charge: [paste receipts]"},
+ {t:"Subscription audit",p:"List every subscription in these emails, monthly cost, and which ones I have not used in 90 days: [paste emails]"},
+ {t:"Meeting to actions",p:"Turn these notes into decisions, owners, and deadlines. Flag anything unclear: [paste notes]"},
+ {t:"Weekly reflection",p:"Here is my week: [paste]. Summarize what went well, what drained me, and one small change for next week."},
+ {t:"Texting-approval coach",p:"I run [business] and want approval to text customers. Walk me through what carriers require, step by step."},
+ {t:"Teach me like I am busy",p:"Explain [topic] in 150 words, then give me one example and one thing to try today."}
+];
+var grid=document.getElementById("promptGrid");
+PROMPTS.forEach(function(item,i){
+  var d=document.createElement("div"); d.className="card";
+  d.innerHTML="<h3 style=\"margin-top:0\">"+esc(item.t)+"</h3><p>"+esc(item.p)+"</p><p><button class=\"btn secondary\" type=\"button\">Copy prompt</button> <a class=\"btn secondary\" href=\""+mailto(item.t,item.p)+"\">Email it to ai@</a></p>";
+  d.querySelector("button").addEventListener("click",function(){ try{navigator.clipboard.writeText(item.p);}catch(e){} this.textContent="Copied"; var b=this; setTimeout(function(){b.textContent="Copy prompt";},1500); });
+  grid.appendChild(d);
+});
+
+// Suggest a change + fork
+function updateSuggest(){
+  var w=document.getElementById("sWhat").value.trim(), y=document.getElementById("sWhy").value.trim();
+  document.getElementById("sSend").href=mailto("Proposal: change to the ai@ explorer","Proposal (merge-style):\n\nWhat should change:\n"+(w||"[what]")+"\n\nWhy:\n"+(y||"[why]")+"\n\nEvidence or example:\n[optional]");
+}
+["sWhat","sWhy"].forEach(function(id){ document.getElementById(id).addEventListener("input",updateSuggest); });
+updateSuggest();
+document.getElementById("forkBtn").addEventListener("click",function(){
+  var html="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
+  var blob=new Blob([html],{type:"text/html"}); var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob); a.download="ai-explorer-my-copy.html"; a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+});
+
+// Feedback mode
+var fbOn=false;
+document.getElementById("fbBtn").addEventListener("click",function(){
+  fbOn=!fbOn; this.setAttribute("aria-pressed", fbOn?"true":"false"); this.textContent=fbOn?"Feedback mode: on":"Feedback mode";
+  document.getElementById("feedback").classList.toggle("hidden", !fbOn);
+  document.querySelectorAll(".fbwrap").forEach(function(w){ w.classList.toggle("hidden", !fbOn); });
+  if(fbOn) collectFeedback();
+});
+["start","lanes","demo","trust","examples","more"].forEach(function(id){
+  var sec=document.getElementById(id); if(!sec) return;
+  var wrap=document.createElement("div"); wrap.className="fbwrap hidden";
+  wrap.innerHTML="<label>Feedback on this section</label><textarea class=\"fbnote\" rows=\"3\" data-sec=\""+id+"\" placeholder=\"What works, what confuses, what is missing…\"></textarea>";
+  sec.appendChild(wrap);
+});
+function collectFeedback(){
+  var parts=[];
+  document.querySelectorAll(".fbnote").forEach(function(t){ var v=t.value.trim(); if(v) parts.push("## "+t.getAttribute("data-sec")+"\n"+v); });
+  var all=parts.length? parts.join("\n\n") : "(No feedback written yet — use the note boxes under each section.)";
+  document.getElementById("fbAll").value=all;
+  document.getElementById("fbSend").href=mailto("ai@ explorer feedback", "Feedback on the ai@ explorer (review in one pass, credit in the contribution ledger):\n\n"+all);
+}
+document.addEventListener("input",function(e){ if(e.target.classList && e.target.classList.contains("fbnote")) collectFeedback(); });
+document.getElementById("fbCopy").addEventListener("click",function(){ var t=document.getElementById("fbAll"); t.select(); try{navigator.clipboard.writeText(t.value);}catch(e){document.execCommand("copy");} this.textContent="Copied"; var b=this; setTimeout(function(){b.textContent="Copy feedback";},1500); });
+})();
+
+// App page: 3-step starter pack (override step count)
+(function(){ var TOTAL=3; var step=1;
+function go(n){ step=Math.max(1,Math.min(TOTAL,n));
+ document.querySelectorAll("#demoSteps .step").forEach(function(s){ s.classList.toggle("active", +s.getAttribute("data-step")===step); });
+ document.getElementById("demoBar").style.width=(step/TOTAL*100)+"%";
+ document.getElementById("demoBack").disabled = step===1;
+ document.getElementById("demoNext").textContent = step===TOTAL? "Start over" : "Continue";
+ if(step===3){ var ev=document.createEvent("Event"); ev.initEvent("input",true,false); document.getElementById("dName").dispatchEvent(ev); }
+}
+var dn=document.getElementById("demoNext"), db=document.getElementById("demoBack");
+var dn2=dn.cloneNode(true); dn.parentNode.replaceChild(dn2,dn);
+var db2=db.cloneNode(true); db.parentNode.replaceChild(db2,db);
+dn2.addEventListener("click",function(){ go(step===TOTAL?1:step+1); });
+db2.addEventListener("click",function(){ go(step-1); });
+document.querySelectorAll(".dPick").forEach(function(b){ b.addEventListener("click",function(){ go(2); }); });
+go(1);
+})();
+</script>
+</body>
+</html>

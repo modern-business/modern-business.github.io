@@ -63,3 +63,12 @@ Standard instructions loaded. Safeguards on. Test email sent.
 The directory listing goes live only after the test passes.
 The owner gets one handover email. How to change anything.
 How to turn it off. Who can read the mail.
+
+## Intake v2: one question (Joe, 2026-12-18)
+
+Signup asks one thing. The address you want.
+The sender address is the account. No form fields beyond that.
+Everything else comes later. One question at a time by email.
+Purpose first. Then reply style. Then anything else needed.
+The draft builder treats missing fields as follow-up questions,
+not as blockers. A request with only an address still gets a draft.

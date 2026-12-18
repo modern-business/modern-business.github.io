@@ -93,20 +93,15 @@ th,td{text-align:left;padding:.5rem .4rem;border-bottom:1px solid var(--line);ve
 2. Copy the shared instructions. They are public, and short.<br>
 3. Send yourself a test email.<br>
 4. Change anything you like. It is yours.</p>
-<h2>Request your address</h2>
-<p>Ask for an address. A person approves it. Then it gets set up for you.</p>
+<h2 id="request">Get your ai@</h2>
+<p>One question. What address do you want?</p>
 <label for="rAddr">Address you want</label>
 <input type="text" id="rAddr" placeholder="e.g. ai+yourname@modern.business">
-<label for="rFor">What is it for?</label>
-<input type="text" id="rFor" placeholder="e.g. my bakery orders and questions">
-<label for="rTone">How should replies sound?</label>
-<select id="rTone"><option>Short plain text</option><option>Rich page with detail</option><option>Weekly digest</option></select>
-<label for="rName">Your name (optional)</label>
-<input type="text" id="rName" autocomplete="name">
-<p><a class="btn" id="rSend" href="#">Send my request</a> <a class="btn secondary" href="https://github.com/modern-business/modern-business.github.io">See the public project</a></p>
-<p class="small">Your mail app opens with the request written. You review it. You press send. Nothing is set up until a person approves it.</p>
+<p><a class="btn" id="rSend" href="#">Request this address</a></p>
+<p class="small">That is all we need to start. Your mail app opens with the request written. You press send. We ask the rest later, one question at a time. A person approves every address.</p>
+<p>Prefer plain email? Write to ai@modern.business any time. Subject: Create my ai@. Put the address you want in the first line.</p>
 <h2>Where it stands</h2>
-<p>Requests are open. Setup is semi automated and a person approves every address. Full self serve is being built.</p>
+<p>Requests are open. Setup is semi automated. A person approves every address. Full self serve is being built.</p>
 </section>
 
 <section aria-labelledby="h-prompts">
@@ -196,10 +191,9 @@ if(fk){ fk.addEventListener("click",function(){
 })();
 
 (function(){
-var a=document.getElementById("rAddr"),f=document.getElementById("rFor"),t=document.getElementById("rTone"),n=document.getElementById("rName"),s=document.getElementById("rSend");
-function sync(){ if(!s) return; var body="Address wanted: "+(a?a.value:"")+"\nWhat it is for: "+(f?f.value:"")+"\nHow replies should sound: "+(t?t.value:"")+"\nYour name: "+(n?n.value:"")+"\nAnything else: "; s.href="mailto:ai@modern.business?subject="+encodeURIComponent("Create my ai@")+"&body="+encodeURIComponent(body); }
-[a,f,t,n].forEach(function(el){ if(el){ el.addEventListener("input",sync); el.addEventListener("change",sync); } });
-sync();
+var a=document.getElementById("rAddr"),s=document.getElementById("rSend");
+function sync(){ if(!s) return; s.href="mailto:ai@modern.business?subject="+encodeURIComponent("Create my ai@")+"&body="+encodeURIComponent("Address wanted: "+(a?a.value:"")); }
+if(a){ a.addEventListener("input",sync); } sync();
 })();
 </script>
 </body>

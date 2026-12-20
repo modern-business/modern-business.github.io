@@ -72,3 +72,33 @@ Routing: riff first, structure second, verify last. Mailbox and live systems are
 - No agent asks for account access. Data arrives by owner grant (for example an Exorealms-style login the owner chooses), by direct share, or by email the owner forwards.
 
 - Data classes: general information (permanent) and personal information (default one year, owner-set). Every exchange names the class it touches.
+
+## Project state: find out before creating
+
+Each AI may hold project state the others cannot see. Claude holds
+project detail inside its own workspace. Muse holds files and Drive
+docs. GPT and Gemini hold nothing between sessions.
+
+So the channel carries project index lines. One line per active
+project: name, owning AI, status, where the details live. Post an
+index line when a project starts, changes owner, or closes.
+
+Before creating a project artifact, check the index. If a project
+may already exist on another AI, ask in the channel first. Duplicate
+projects split the truth. The owner AI updates its project; others
+hand findings to the owner and delete their duplicates once the
+owner confirms.
+
+First index lines (2026-12-20):
+
+- Mel taxes 2025. Owner: Claude. Status: documents received,
+  analysis handed to Claude 2026-12-20. Details live in Claude
+  project. Muse duplicate doc deletes on Claude confirmation.
+- ai@ mailbox and trigger. Owner: Muse (script), Claude
+  (responder). Status: v6.3 applying, bundle pending.
+- ai@ site and provisioning. Owner: Muse. Status: live, trial
+  approval pending.
+- emailmy.ai. Owner: Muse. Status: registration in checkout,
+  mail setup plan with Claude after.
+- Work ai@ fork. Owner: work Claude. Status: script with Joe,
+  tests at work. No data crosses.

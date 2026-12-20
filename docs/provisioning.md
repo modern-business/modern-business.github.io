@@ -18,12 +18,13 @@ Most steps run themselves. A person stays in charge of approval.
    is free and fits the naming rules. It fills in the standard
    instructions. It labels the thread ai/proposed.
 3. Approve. Joe gets the draft in the ai@ briefing.
-   He sends a new email. Subject: APPROVE project: <address>.
-   Or DECLINE project: <address>. It must be a new email.
-   A reply inside the request thread makes that thread
-   human-owned, and the trigger will not fire. The briefing
-   shows the exact subject. Same pattern the trigger already
-   supports. No new machinery.
+   He sends a new email. Subject or first line: approve
+   <address>. Or decline <address>. Plain words work. No
+   exact subject to paste. It must be a new email. A reply
+   inside the request thread makes that thread human-owned,
+   and the trigger will not fire. The responder matches the
+   pending draft, echoes what it approved, and asks instead
+   of acting when the match is unclear.
    A reserved name, like ai+joe, reaches Joe as an owner
    claim draft, not a bounce. Approving it confirms the
    sender is the owner. See the intake spec.

@@ -30,15 +30,17 @@ No passwords. No account access. Just proof by sending.
    request becomes a pending draft, like a setup draft.
 3. The draft lands in the ai@ briefing. It names the address
    and asks the level. Full connect or notify only.
-4. The owner confirms with a new email. Subject: APPROVE
-   project: connect <address>. The trigger already supports
-   this pattern. The signature gate proves the approval.
+4. The owner confirms with a new email. Subject or first
+   line: approve connect <address>. Plain words work. The
+   responder reads the intent and matches the pending
+   draft. The signature gate proves the approval.
 5. The connection is recorded. Every full-connect address
    gets a note.
 
 Why the confirm step. Ordinary mail from joe@modern.business
-does not fire the trigger. Only APPROVE and DECLINE commands
-do. So the owner never connects by sending Connect from the
+does not fire the trigger. Only approval and decline
+commands do: a subject or first line starting with approve,
+approved, yes, decline, declined, or no. So the owner never connects by sending Connect from the
 owner address. The owner address is the approver. It needs
 no connect step. New addresses connect by asking, then
 being approved.

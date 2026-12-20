@@ -69,13 +69,19 @@ Replies: how replies should sound
 Tier: hosted / your domain / internal
 Safeguards: standard set, listed
 Test plan: the three test emails and expected replies
-To approve: send a NEW email, subject APPROVE project: ai+name@modern.business
-To decline: send a NEW email, subject DECLINE project: ai+name@modern.business
+To approve: send a NEW email. Subject or first line: approve ai+name
+To decline: send a NEW email. Subject or first line: decline ai+name
+
+Plain words work. No exact subject to paste. The responder
+reads the intent and matches the pending draft. One pending
+item and a plain approve matches it. Several pending and
+the name picks the one. Unclear matches nothing. The
+responder asks instead. Every approval echoes back what
+it approved, so a wrong match shows at once.
 
 Approval must be a new email, never a reply in the request
 thread. A thread the approver has written in stays
-human-owned and the trigger will not fire. The briefing
-shows the exact subject to send. Approving a reserved,
+human-owned and the trigger will not fire. Approving a reserved,
 owner claim draft also confirms the sender is the owner,
 and links that sender address at the level the draft names.
 

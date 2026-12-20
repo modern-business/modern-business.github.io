@@ -38,6 +38,20 @@ Anything else: optional
 - No confusion with an existing address.
 - Retired addresses stay retired. Never reuse one.
 - Reserved: ai, admin, support, abuse, postmaster, joe, modern.
+- Reserved names stay blocked for the public. The page stops
+  them. One exception. The owner of a reserved name can claim
+  it by proving the address. Proof means the request comes
+  from an address that completes identity linking, or the
+  approver confirms the sender is the owner when approving.
+  A reserved request is never bounced as an error. It becomes
+  a draft marked reserved, owner claim. A person decides.
+  Example. ai+joe@modern.business is reserved. Joe claims it
+  as trial user number one from his Gmail. The draft shows
+  the sender and its link status. Joe approves. The approval
+  is the proof. A stranger asking for ai+joe gets the same
+  draft shape, and Joe declines it. Nobody is provisioned
+  without approval, so the reserved list guards against
+  confusion, not against the owner.
 
 ## The setup draft
 
@@ -48,25 +62,37 @@ Draft format:
 
 SETUP DRAFT
 Address: ai+name@modern.business
-Status: free / taken / reserved / needs a human look
+Status: free / taken / reserved, owner claim / needs a human look
+Sender: the requesting address, and whether it is linked
 For: what the person said it is for
 Replies: how replies should sound
 Tier: hosted / your domain / internal
 Safeguards: standard set, listed
 Test plan: the three test emails and expected replies
-To approve: reply APPROVE project: ai+name@modern.business
-To decline: reply DECLINE project: ai+name@modern.business
+To approve: send a NEW email, subject APPROVE project: ai+name@modern.business
+To decline: send a NEW email, subject DECLINE project: ai+name@modern.business
+
+Approval must be a new email, never a reply in the request
+thread. A thread the approver has written in stays
+human-owned and the trigger will not fire. The briefing
+shows the exact subject to send. Approving a reserved,
+owner claim draft also confirms the sender is the owner,
+and links that sender address at the level the draft names.
 
 ## What the responder checks
 
 1. The address fits the rules above. The page already warns
    on reserved and taken names. The responder checks again.
+   A reserved name does not fail the request. It marks the
+   draft reserved, owner claim, with the sender shown.
 2. The address is not in the directory. Not live. Not retired.
 3. The request is a person asking. Not automated mail.
 4. The purpose is clear enough to provision. If not, one question back.
 
 If a check fails, the draft says which one and why.
 The person gets a short reply. A person can always step in.
+A reserved, owner claim draft gets a holding reply. It says
+the name needs a person to confirm it is theirs.
 
 ## After approval
 

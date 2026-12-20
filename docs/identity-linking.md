@@ -21,8 +21,27 @@ No passwords. No account access. Just proof by sending.
 
 1. From the new address, email ai@. Subject: Link me.
 2. The responder checks the signature. Pass means proven.
-3. It replies with one question. Full link or notify only.
-4. The owner answers. The link is recorded.
+   Sending proves the sender owns that address. It does not
+   prove the sender is the account owner. So a link request
+   becomes a pending draft, like a setup draft.
+3. The draft lands in the ai@ briefing. It names the address
+   and asks the level. Full link or notify only.
+4. The owner confirms with a new email. Subject: APPROVE
+   project: link <address>. The trigger already supports
+   this pattern. The signature gate proves the approval.
+5. The link is recorded. Every full-link address gets a note.
+
+Why the confirm step. Ordinary mail from joe@modern.business
+does not fire the trigger. Only APPROVE and DECLINE commands
+do. So the owner never links by sending Link me from the
+owner address. The owner address is the approver. It needs
+no link. New addresses link by asking, then being approved.
+
+The same confirm covers reserved address claims. A request
+for ai+joe from an unlinked address drafts as reserved,
+owner claim. Approving it links the sender and grants the
+address in one decision. The draft says so in plain words,
+so approval is never a surprise link.
 
 Full link. The address can use the account. Read the profile.
 Change preferences. Approve drafts.
@@ -49,9 +68,14 @@ No answer means no.
 ## Joe setup, as the first case
 
 - joepbreslin@gmail.com. Full link. Trial user number one.
-- joe@modern.business. Full link. Approvals already work here.
+  Links when Joe approves the ai+joe owner claim draft.
+- joe@modern.business. The owner and approver address.
+  Approvals already work here. No Link me step needed.
 - Work address. Notify only, private file. Identity linked.
   Data stays at work. Nothing flows either way.
+  It links the same way. Link me from work, Joe approves
+  the notify only level. No work data moves. Briefings
+  only, and only what Joe chooses to send there.
 
 ## Safeguards
 

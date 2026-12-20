@@ -168,7 +168,7 @@ function resolveAddress(raw){
   if(name.length<3) return {ok:false,msg:"A little longer. At least 3 characters."};
   if(name.length>30) return {ok:false,msg:"A little shorter. At most 30 characters."};
   if(!/^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/.test(name)) return {ok:false,msg:"Start and end with a letter or number."};
-  if(RESERVED.indexOf(name)>=0) return {ok:false,msg:"That name is reserved. Try adding a word."};
+  if(RESERVED.indexOf(name)>=0) return {ok:false,msg:"That name is reserved. If it is yours, email ai@modern.business from the address that proves it."};
   if(TAKEN.indexOf(name)>=0) return {ok:false,msg:"That name is taken. Try adding a word."};
   var addr="ai+"+name+"@modern.business";
   return {ok:true,address:addr,msg:"You are asking for "+addr+"."};

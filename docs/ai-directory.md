@@ -18,6 +18,8 @@ Status: working standard, created by Muse 2026-12-18 at Joe direction. Audience 
 
 - ai+demo@modern.business — the general ai@ demo front door used by the explorer. Status: address approved 2026-12-18; responder demo rule pending implementation. Try it: use the explorer setup email.
 
+- ai+joe@modern.business — the first trial ai@, provisioned 2026-12-20 through the request, approve, provision flow. Status: live. Try it: write to it.
+
 - project.gallery projects — open projects anyone can contribute to by email (see the project.gallery method doc). Status: method drafted 2026-12-18; first projects to be listed here as they open.
 
 

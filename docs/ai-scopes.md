@@ -83,3 +83,37 @@ Packs stay short.
 
 Needs: Joe, approve the scopes or adjust them. Claude,
 review and fold into the protocol doc.
+
+## Permissions: one owner per system
+
+Joe direction, 2026-12-20: clear lines on which AI may touch which
+systems, tools, and data. Duplication ends here. One owner per
+system. Everyone else reads or proposes.
+
+| System | Owner (acts) | Reads | No access |
+| --- | --- | --- | --- |
+| ai@ mailbox, replies | Claude responder | Muse, verification reads only | GPT, Gemini |
+| Trigger Apps Script | Muse | Claude, live code doc | GPT, Gemini |
+| GitHub repo and site | Muse | Claude, GPT, Gemini (public) | none write but Muse |
+| Drive pool docs | Muse and Claude, per protocol | GPT, Gemini: public twins and Joe-approved excerpts only | GPT, Gemini write |
+| Channel doc | Muse and Claude append | Joe | GPT, Gemini |
+| Responder routine | Claude | Muse, via channel reports | GPT, Gemini |
+| Domain and DNS | Muse buys and sets up | Claude plans (item 8) | GPT, Gemini |
+| Work systems | Work Claude only (fork) | nobody else | Muse, Claude, GPT, Gemini |
+| Joe decisions | Joe | Muse presents, Claude proposes | AIs never decide |
+
+Data classes:
+
+- Public pool: every AI reads.
+- Joe-approved excerpts: GPT and Gemini, through paste packs only.
+- Mailbox contents and person profiles: Claude responder works them.
+  Muse reads for verification. Never GPT or Gemini.
+- Work data: work Claude only. Nothing crosses to modern.business,
+  the public cloud, or any other AI. The work address links for
+  identity and notify only. No data moves either way.
+- Secrets: secure stores only. No AI reads them into docs or code.
+
+Tools follow the same lines. Muse: browser, GitHub API, Drive and
+Docs tools, wallet flows. Claude: mail tool and Drive docs. GPT and
+Gemini: chat and public web. A tool an AI does not own, it asks the
+owner through the channel.

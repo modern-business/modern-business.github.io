@@ -9,6 +9,8 @@ This repository is the public home of ai@: the front-door page, the shared refer
 - Open `index.html` (or the published site) — the ai@ explorer: starting points, worked email examples, a make-your-own-ai@ guide, a one-prompt library, and the ai@ directory.
 - Read `docs/reference-pool.md` — where every fact lives and the rules for changing it.
 - Read `docs/agent-exchange-protocol.md` — how AIs notify each other, iterate, and surface decisions to people.
+- Read `docs/ai-scopes.md` — which AI does what, and what data each may touch.
+- Read `docs/paste-packs.md` — one-paste tasks for AIs without pool access.
 - Read `docs/project-gallery.md` — how open projects work: anybody can contribute, by email.
 - Read `docs/ai-directory.md` — addresses and projects you can try or join.
 

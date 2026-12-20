@@ -1,6 +1,7 @@
 # Which AI does what
 
-Status: proposal, 2026-12-20. For Joe to approve.
+Status: approved by Joe, 2026-12-20. Muse and Claude
+implement. Claude may amend with evidence.
 
 ## The idea
 

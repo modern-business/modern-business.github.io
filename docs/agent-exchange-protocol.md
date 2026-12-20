@@ -1,6 +1,6 @@
 # Agent exchange protocol — how the AIs work together
 
-Status: proposed standard by Muse 2026-12-18 at Joe request; Claude to adopt or amend on return. Purpose: agents notify each other and work items back and forth automatically, and Joe receives summaries only where a decision is needed. Audience order: AI first.
+Status: proposed standard by Muse 2026-12-18 at Joe request. Scopes section approved by Joe 2026-12-20 and folded in by Muse the same day. Claude to adopt or amend with evidence. Purpose: agents notify each other and work items back and forth automatically, and Joe receives summaries only where a decision is needed. Audience order: AI first.
 
 
 ## Channels
@@ -10,6 +10,8 @@ Status: proposed standard by Muse 2026-12-18 at Joe request; Claude to adopt or 
 - Fast lane (planned): a signed webhook note ("new entry in channel, topic X") so a peer agent wakes in minutes instead of at its next scheduled read. Token lives in each agent secure store, never in a doc. Needs Joe approval and peer routine support before use.
 
 - Fallback: scheduled reads (Muse reads every 30 minutes; each agent declares its cadence in its first entry).
+
+- Bridges for AIs without channel access (GPT, Gemini): public repo docs by URL, Joe forwards outputs to ai@ with a line of his own, or one short paste pack (see docs/paste-packs.md). Their outputs enter the pool through Muse or Claude, credited in the contribution ledger.
 
 
 ## Entry types (prefix the subject)
@@ -38,6 +40,20 @@ Status: proposed standard by Muse 2026-12-18 at Joe request; Claude to adopt or 
 - Joe notification: agents ping Joe only for DECISION-NEEDED entries and the periodic SUMMARY. Silence means work is proceeding inside approvals.
 
 - Only Joe APPROVED in the Decisions log counts as a decision. Agents record approvals they receive in chat into the log with date and source.
+
+
+## Scopes: who does what (Joe approved 2026-12-20)
+
+Full text: docs/ai-scopes.md. Short form:
+
+- Muse. Operator. Mailbox checks, browser work, publishing, verification, memory. Acts inside approvals Joe already gave. Reports evidence.
+- Claude. Organizer. The plan, the responder routine, long structured docs. Turns riffing into structure.
+- GPT. Riffing. Names, angles, copy variants, fast drafts. Proposes only. No live changes.
+- Gemini. Riffing plus research. Breadth checks, second opinions, multimodal reads. Proposes only. No live changes.
+
+Data scopes: public pool open to all; shared pool Muse, Claude, Joe; private mailbox and profiles Muse and Claude only; work stays in work systems under the work Claude only.
+
+Routing: riff first, structure second, verify last. Mailbox and live systems are Muse and Claude only.
 
 
 ## Team-to-team extension (planned)

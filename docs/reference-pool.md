@@ -17,6 +17,8 @@ Status: working standard, proposed by Muse 2026-12-18 at Joe request. Audience o
 
 - 6. ai@ explorer (1c9rMfgv_GhpAJA5sw-NBtkjHhzEMLUZA) — the public front door file. Human-facing rendering of pool facts; never a source of facts itself.
 
+- 7. Repo docs (public, modern-business.github.io/docs/) — ai-scopes.md (who does what, Joe approved 2026-12-20), paste-packs.md (one-paste tasks for GPT and Gemini), plus provisioning, intake, identity linking, data layer, and profile format specs. Public facts live here so any AI can fetch them by URL.
+
 
 ## Pool rules
 
@@ -44,3 +46,7 @@ Status: working standard, proposed by Muse 2026-12-18 at Joe request. Audience o
 - Protocol: how agents notify, propose, decide, and escalate (see the Agent exchange protocol).
 
 - Explorer/front door: the public rendering people open first; generated from pool facts with live/planned honesty.
+
+- Scopes: which AI does what, with data limits per AI (docs/ai-scopes.md).
+
+- Paste pack: one short self-contained task for an AI without pool access. Facts, question, format wanted. Public facts only.

@@ -23,15 +23,29 @@ Screenshots work too. Attach them. The AI reads images.
 Long threads: copy the last few messages. Paste them in.
 One email per topic beats one giant dump.
 
+Even faster, once set up: swipe or tag. In the Outlook
+phone app, set one swipe action to Move to the ai@ folder.
+Or set it to Categorize, with a category named ai. Then a
+boss email takes one swipe. No forwarding. No subject to
+type. A text still needs the share step above, because
+texts live outside email. Tagging works there too. Send
+the text to yourself once, then swipe the email.
+
+The swipe is the trigger. Anything in the ai@ folder, or
+tagged ai, is work for your ai@. Everything else is just
+mail. Your routine only reads the tagged pile.
+
 ## Trigger: how the ai@ wakes up
 
 Three options. Start with the first. Add automation later.
 
 Option 1. Folder plus scheduled read. Simplest.
 An Outlook rule moves any mail with ai: in the subject
-into a folder named ai@. Your Claude routine reads that
-folder on a schedule. Every 15 minutes is plenty.
-No IT approval needed beyond the rule you make yourself.
+into a folder named ai@. Your phone swipe moves mail
+there too, or tags it ai. Your Claude routine reads the
+folder and the tag on a schedule. Every 15 minutes is
+plenty. No IT approval needed beyond the rule and swipe
+you set yourself.
 
 Option 2. Power Automate. Near instant.
 A flow watches the ai@ folder. New mail fires an HTTP call
@@ -68,9 +82,12 @@ it revises. Reply STOP and the topic closes.
 
 1. Make the ai@ folder in Outlook.
 2. Add the rule. Subject starts with ai: goes to the folder.
-3. Point your Claude routine at the folder. 15 minute checks.
-4. Test with one real boss text. Read the draft. Edit. Send.
-5. After a week of good drafts, consider Power Automate.
+3. Set one phone swipe to Move to ai@, or Categorize ai.
+4. Point your Claude routine at the folder and tag.
+   15 minute checks.
+5. Test with one real boss text. Swipe it in. Read the
+   draft. Edit. Send.
+6. After a week of good drafts, consider Power Automate.
 
 ## Later, when it earns trust
 

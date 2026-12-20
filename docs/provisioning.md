@@ -18,9 +18,9 @@ Most steps run themselves. A person stays in charge of approval.
    is free and fits the naming rules. It fills in the standard
    instructions. It labels the thread ai/proposed.
 3. Approve. Joe gets the draft in the ai@ briefing.
-   He sends a new email. Subject or first line: approve
-   <address>. Or decline <address>. Plain words work. No
-   exact subject to paste. It must be a new email. A reply
+   He sends a new email in any plain words. "go ahead with
+   <address>" works. So does "no, skip it." No exact
+   wording anywhere. It must be a new email. A reply
    inside the request thread makes that thread human-owned,
    and the trigger will not fire. The responder matches the
    pending draft, echoes what it approved, and asks instead

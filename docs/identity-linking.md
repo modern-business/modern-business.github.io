@@ -30,8 +30,8 @@ No passwords. No account access. Just proof by sending.
    request becomes a pending draft, like a setup draft.
 3. The draft lands in the ai@ briefing. It names the address
    and asks the level. Full connect or notify only.
-4. The owner confirms with a new email. Subject or first
-   line: approve connect <address>. Plain words work. The
+4. The owner confirms with a new email in any plain
+   words. "go ahead and connect <address>" works. The
    responder reads the intent and matches the pending
    draft. The signature gate proves the approval.
 5. The connection is recorded. Every full-connect address

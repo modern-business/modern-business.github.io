@@ -69,11 +69,12 @@ Replies: how replies should sound
 Tier: hosted / your domain / internal
 Safeguards: standard set, listed
 Test plan: the three test emails and expected replies
-To approve: send a NEW email. Subject or first line: approve ai+name
-To decline: send a NEW email. Subject or first line: decline ai+name
+To approve: send a NEW email in any plain words.
+"go ahead with ai+name" works. So does "yes, that one."
+To decline: same. "no, skip ai+name" works.
 
-Plain words work. No exact subject to paste. The responder
-reads the intent and matches the pending draft. One pending
+No exact wording anywhere. The responder reads the intent
+and matches the pending draft. One pending
 item and a plain approve matches it. Several pending and
 the name picks the one. Unclear matches nothing. The
 responder asks instead. Every approval echoes back what

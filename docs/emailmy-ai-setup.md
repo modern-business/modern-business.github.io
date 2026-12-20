@@ -16,10 +16,10 @@ runs demos. ai@modern.business keeps working unchanged.
 
 Google Workspace, same tenant as modern.business.
 
-1. Add emailmy.ai as a domain alias in Google Admin.
+1. Add emailmy.ai as a secondary domain in Google Admin (Joe decision 2026-12-20; a user alias domain would auto-create joe@emailmy.ai into Joe inbox and could not become primary later).
 2. Prove ownership with a TXT record at Namecheap DNS.
 3. Point MX records to Google.
-4. Catch-all routing: every address at emailmy.ai delivers to
+4. Catch-all routing scoped to emailmy.ai only: every address at emailmy.ai delivers to
    ai@modern.business. The responder keys on the To local part.
 5. Unknown name: signup flow. Known name: that person's ai@.
    Reserved names stay blocked: ai, admin, postmaster, abuse,
@@ -49,7 +49,7 @@ stays on the person's address from day one.
 
 Muse drives, Joe taps approvals:
 
-1. Google Admin: add domain alias. Joe approves the admin sign-in.
+1. Google Admin: add secondary domain. Joe approves the admin sign-in.
 2. Namecheap DNS: TXT ownership record, MX records, SPF record.
    Muse enters records. Joe supplies the authenticator code.
 3. Google Admin: DKIM generate. Namecheap: publish DKIM TXT.

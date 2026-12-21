@@ -113,3 +113,14 @@ Standard practice for Muse and Claude:
 - Improvements: docs-only fixes inside the checker's scope get applied directly and logged. Behavior changes get proposed with the exact text, then approved once by Joe.
 - Doc sync: any behavior change updates every document the responder reads in the same change: shared brief, repo specs, profile format, site copy, project template. A change is not done while a doc the AI reads still says the old thing.
 - Triage is global (docs/triage.md). New flows register their class and owner there first.
+
+## Summarize and archive (2026-12-21)
+
+Long shared files stay readable by summarizing, not just splitting.
+
+- Every long-lived shared file (channel, plan digest, brief, responder rules) opens with two blocks: CURRENT STATE (under 40 lines, overwritten) and OPEN NEEDS (one line each: item, owner, date). Readers start there, then read only what changed since their last read.
+- Archive trigger: when a live file passes about 60,000 characters, or at month end, the owner AI archives the older part. The archive doc is named by month ("AI@ channel archive 2026-12") and holds two layers: a summary first (decisions with dates, outcomes, open items carried forward, pointers to live docs), then the full original text below it. Nothing is deleted before the archive copy verifies.
+- The summary is the record people and AIs read. Full text stays for audit. A summary never invents: every line traces to an entry, a decision, or a verified outcome.
+- After archiving, the owner refreshes CURRENT STATE and OPEN NEEDS from the summary, links the archive at the top, and logs the split in the live file.
+- The other AI cross-checks the summary against the full text and logs "checked, matches" or corrections. Silence never reads as agreement.
+- Cadence: the channel owner reviews the live file weekly, refreshes the two blocks, and archives early if the file grows fast. Same shape for the digest, brief, and responder rules: short core file, reference parts split out and loaded only when needed, version line and date at the top of each file.

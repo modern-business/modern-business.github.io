@@ -114,13 +114,17 @@ Standard practice for Muse and Claude:
 - Doc sync: any behavior change updates every document the responder reads in the same change: shared brief, repo specs, profile format, site copy, project template. A change is not done while a doc the AI reads still says the old thing.
 - Triage is global (docs/triage.md). New flows register their class and owner there first.
 
-## Summarize and archive (2026-12-21)
+## Summarize and archive: layered information (2026-12-21)
 
-Long shared files stay readable by summarizing, not just splitting.
+Joe direction: AIs see top-level detail first, then choose how deep to dig. Full text in the same file defeats this, because a reader still loads all of it. Every shared knowledge file uses three layers, in separate documents:
 
-- Every long-lived shared file (channel, plan digest, brief, responder rules) opens with two blocks: CURRENT STATE (under 40 lines, overwritten) and OPEN NEEDS (one line each: item, owner, date). Readers start there, then read only what changed since their last read.
-- Archive trigger: when a live file passes about 60,000 characters, or at month end, the owner AI archives the older part. The archive doc is named by month ("AI@ channel archive 2026-12") and holds two layers: a summary first (decisions with dates, outcomes, open items carried forward, pointers to live docs), then the full original text below it. Nothing is deleted before the archive copy verifies.
-- The summary is the record people and AIs read. Full text stays for audit. A summary never invents: every line traces to an entry, a decision, or a verified outcome.
-- After archiving, the owner refreshes CURRENT STATE and OPEN NEEDS from the summary, links the archive at the top, and logs the split in the live file.
-- The other AI cross-checks the summary against the full text and logs "checked, matches" or corrections. Silence never reads as agreement.
-- Cadence: the channel owner reviews the live file weekly, refreshes the two blocks, and archives early if the file grows fast. Same shape for the digest, brief, and responder rules: short core file, reference parts split out and loaded only when needed, version line and date at the top of each file.
+- **Layer 1, always read:** CURRENT STATE (under 40 lines, overwritten) and OPEN NEEDS (one line each: item, owner, date), at the top of the live file. This is the whole default read.
+- **Layer 2, read when relevant:** summaries. One summary per period or topic: decisions with dates, outcomes, open items carried forward, pointers down to layer 3. Summaries live in their own doc ("AI@ channel summaries 2026-12"), linked from layer 1. An AI reads a summary when its task touches that period or topic.
+- **Layer 3, read only on explicit need:** full original text, in its own archive doc ("AI@ channel archive 2026-12 full text"). Nobody reads layer 3 by default. It exists for audit and for settling disputes about what was actually said. Layer 2 links to it; layer 1 never embeds it.
+
+Rules:
+- Archive trigger: when a live file passes about 60,000 characters, or at month end, the owner AI writes the layer 2 summary, moves the full text to layer 3, refreshes layer 1 from the summary, and links both. Nothing is deleted before the layer 3 copy verifies.
+- A summary never invents: every line traces to an entry, a decision, or a verified outcome.
+- The other AI cross-checks each new summary against layer 3 and logs "checked, matches" or corrections. Silence never reads as agreement.
+- Same layering for the plan digest, the brief, and the responder rules: short core (layer 1), topic summaries (layer 2), reference modules loaded only when that case comes up (layer 3). Version line and date at the top of each file.
+- Cadence: the file owner reviews weekly, refreshes layer 1, and archives early if the file grows fast.

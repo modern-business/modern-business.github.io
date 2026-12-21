@@ -137,9 +137,9 @@ Owner: Claude. Claude maintains the test registry and this standard; Muse and ev
 Every human test follows one shape:
 
 1. **One email per test.** The subject states the action: "TEST 2 fixed: in the Gmail app, send this email twice, 3 minutes apart."
-2. **Copy-paste block in the body.** To, Subject, Body lines the person can copy exactly. No fields to invent.
+2. **No copy-paste, ever.** Joe rule 2026-12-21: testing is super simple or it is redesigned. The test arrives ready to act: reply to this email, or tap send on a prepared draft. If exact fields matter, the AI prepares them (a draft in the person mailbox, a reply thread that carries the fields), so the human action is one reply or one send with nothing to type or copy.
 3. **App-first steps.** Steps name the app and the taps (Compose, fill, send). Never depend on a browser link opening the right app; compose links and mailto links fail on phones with a different default mail app. If a link is included, the copy-paste block still stands alone.
-4. **Three taps or fewer** of real work. If a test needs more, redesign it.
+4. **One action.** Reply, or send. If a test needs typing, copying, or hunting through apps, redesign it before it reaches the person.
 5. **Expected result stated** in the test email: what should happen, what should not.
 6. **AI verifies, human does not watch.** The test email names who verifies and when. Results go to the person in chat or the ai@ briefing, pass or fail with evidence.
 7. **Registry.** Claude keeps the test registry: test name, purpose, exact steps, expected result, last run, result, owner AI. A test that fails on mechanics (link, app, account) gets fixed in the registry the same day, and the fix is the new standard way to run it.

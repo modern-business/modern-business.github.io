@@ -28,7 +28,7 @@ Status: working standard, created by Muse 2026-12-18 at Joe direction. Audience 
 
 - joe@emailmy.ai: Joe's collaboration address. Third parties write here to work on ideas and projects with Joe, copying in whoever belongs. Private project work, never the public suggestion log unless the sender asks. Status: live 2026-12-21.
 
-- feedback@emailmy.ai: feedback and suggestions about ai@. Same triage as ai@emailmy.ai, easier to remember and share. Status: planned, alias not yet created. Until then, write to ai@emailmy.ai.
+- feedback@emailmy.ai: feedback and suggestions about ai@. Same triage as ai@emailmy.ai, easier to remember and share. Status: live (alias created 2026-12-21).
 
 - project.gallery projects — open projects anyone can contribute to by email (see the project.gallery method doc). Status: method drafted 2026-12-18; first projects to be listed here as they open.
 

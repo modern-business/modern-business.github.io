@@ -1,9 +1,24 @@
 # emailmy.ai mail setup plan
 
-Status: plan for Joe approval, 2026-12-20. Domain registered at
-Namecheap, order 222852029, ACTIVE to Dec 20, 2028, auto-renew on,
-Namecheap BasicDNS. Nothing sends from emailmy.ai until
-authentication passes.
+Version: 2026-12-21. Status: mail wiring live 2026-12-21.
+Secondary domain verified, DNS live, DKIM authenticating,
+catch-all routing live. Domain registered at Namecheap,
+order 222852029, ACTIVE to Dec 20, 2028, auto-renew on.
+Nothing public sends from emailmy.ai until SPF, DKIM and
+DMARC pass.
+
+## Decisions
+
+- 2026-12-20. Domain emailmy.ai registered. Decided by Joe.
+- 2026-12-20. Secondary domain, not alias domain. Decided by Joe.
+- 2026-12-20. Catch-all scoped to emailmy.ai only, delivering to
+  ai@modern.business. Decided by Joe. Live 2026-12-21.
+- 2026-12-20. Phase 1 replies send from ai@modern.business.
+  Decided by Joe.
+- 2026-12-20. Nothing public sends until SPF, DKIM and DMARC
+  pass. Decided by Joe.
+- 2026-12-21. ai@emailmy.ai is the default public address.
+  Decided by Joe.
 
 ## Goal
 

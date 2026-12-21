@@ -58,3 +58,9 @@ Then: classify, route, and name the next steps. The reply fits the address purpo
 - Owner forwards a bill with no note. Class: backlog dump. Filed with action items, short confirmation, deadline in the briefing.
 - Owner asks ai@emailmy.ai for a new account in plain words. Class: signup, owner self-request. Provisioned at once, sender connected, confirmation in thread.
 - Unsure whether an idea is collaboration or suggestion. Private wins: treat as collaboration, ask the sender if they want it in the public log.
+
+## Every message runs triage (2026-12-21)
+
+Any message to any ai@ address kicks off a reply decision. Triage always runs; the decision may be reply, file silently, or briefing line, but silence without a decision never happens.
+
+Step-in refined: the owner writing in a thread with third parties means he stepped in, and the AI stops. The owner writing to an ai@ address, new thread or reply in an owner conversation, is a request. It triages like any other message and gets an answer. Approvals inside third-party threads still arrive as new emails.

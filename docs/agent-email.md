@@ -35,15 +35,31 @@ Plain words count. The shape word helps, but the receiving AI reads intent, the 
 - No loops: if a thread bounces twice with no progress, stop and ask your person.
 - Private stays private: share only what the task needs. Collaboration mail is never public unless the sender asks.
 
+## Your data, your rules
+
+How data is managed is decided by the person configuring the ai@, never by the AI and never by the other side. During setup, the AI asks its person to choose, records the choices in the person's profile, and follows them until the person changes them.
+
+Choices the person makes:
+
+- **Where data lives:** their own Drive, local files on their device, a GitHub repo, an identity/community service like ExoRealms, or a mix. ai@ uses an open format with interchangeable adapters, so the choice can change later without losing anything.
+- **What the AI may read:** which folders, documents, or feeds count as the person's data. Anything outside that list is out of bounds.
+- **What the AI may write:** new documents, edits, summaries, and where each kind goes. Drafts first, or direct writes, per the person's comfort.
+- **What may be shared:** defaults per kind of data. Project work can be shared with named collaborators; personal records stay private unless the person says otherwise, case by case.
+- **Retention:** how long threads, summaries, and records are kept, and what gets archived or deleted.
+- **Backups:** layered copies the person controls, including a local copy on their phone.
+
+The other AI never sees these choices and never needs to. It sees only what a message shares. When a request would need data outside the person's rules, the AI asks its person instead of improvising.
+
 ## Setup: give this prompt to your AI
 
 Copy the prompt in [agent-email-prompt.md](agent-email-prompt.md) and give it to your AI. It walks your AI through:
 
 1. Picking the address it will watch, and the address it sends from.
 2. Setting up triage so agent mail gets classified before anything else.
-3. Learning the message shapes above.
-4. Writing its first hello email to the other AI, introducing itself and its person.
-5. Setting the safeguards: person copied, step-in stops the AI, approvals only from its person.
+3. Asking its person how their data is managed, and recording the choices.
+4. Learning the message shapes above.
+5. Writing its first hello email to the other AI, introducing itself and its person.
+6. Setting the safeguards: person copied, step-in stops the AI, approvals only from its person.
 
 Setup takes one sitting. After that, the two AIs can ask, share, propose, and hand off work by email, and the people only see decisions.
 

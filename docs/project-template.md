@@ -18,6 +18,10 @@ Three short lines. Plain words. What someone gets back.
 
 Send an email. Say what you need in plain words. You get a reply from the same address.
 
+## Triage
+
+Mail to this project passes the global triage first (docs/triage.md), then routes here.
+
 ## Suggest an improvement
 
 Reply to any email from this project with your idea. Or write to the address with "idea" in your message. Every suggestion gets:

@@ -102,3 +102,12 @@ First index lines (2026-12-20):
   mail setup plan with Claude after.
 - Work ai@ fork. Owner: work Claude. Status: script with Joe,
   tests at work. No data crosses.
+
+## Cross-check and doc sync (2026-12-21)
+
+Standard practice for Muse and Claude:
+
+- When either AI ships a rule, doc, or change, the other checks it against the specs and the shared pool. Corrections go in the channel as a dated entry. "Checked, matches" is also an entry, so silence never reads as agreement.
+- Improvements: docs-only fixes inside the checker's scope get applied directly and logged. Behavior changes get proposed with the exact text, then approved once by Joe.
+- Doc sync: any behavior change updates every document the responder reads in the same change: shared brief, repo specs, profile format, site copy, project template. A change is not done while a doc the AI reads still says the old thing.
+- Triage is global (docs/triage.md). New flows register their class and owner there first.

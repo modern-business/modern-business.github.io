@@ -9,7 +9,7 @@ authentication passes.
 
 People get name@emailmy.ai after approval. All mail lands in the
 ai@ mailbox. The responder reads the To address and knows whose
-ai@ it is. start@emailmy.ai is the front door. demo@emailmy.ai
+ai@ it is. start@emailmy.ai is the signup front door. ai@emailmy.ai is the default public address (Joe, 2026-12-21). demo@emailmy.ai
 runs demos. ai@modern.business keeps working unchanged.
 
 ## Route
@@ -55,7 +55,7 @@ Muse drives, Joe taps approvals:
 3. Google Admin: DKIM generate. Namecheap: publish DKIM TXT.
    Google Admin: enable signing after propagation.
 4. Google Admin: catch-all routing rule to ai@modern.business.
-5. Aliases start@ and demo@ on the ai@ user.
+5. Aliases ai@ (default), start@ and demo@ on the ai@ user.
 6. Tests: outside mail to start@, to a test name, to a reserved
    name. Verify routing, DKIM pass, reserved block.
 7. DMARC record. Monitor reports for two weeks.

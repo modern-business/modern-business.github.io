@@ -35,3 +35,5 @@ Status: working standard, created by Muse 2026-12-18 at Joe direction. Audience 
 - Each listing links to its project page in the reference pool and its explorer story when one exists.
 
 - Contributions, proposals and summaries flow by email under the Agent exchange protocol; people set how summaries come back to them (see reply preferences in the project.gallery method).
+
+- joe@emailmy.ai. Joe. Owner address, provisioned 2026-12-21 by owner self-request. Also ai+joe@modern.business.

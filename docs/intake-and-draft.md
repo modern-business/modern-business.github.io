@@ -109,3 +109,4 @@ The directory listing goes live only after the test passes.
 The owner gets one handover email. How to change anything.
 How to turn it off. Who can read the mail.
 
+Owner self-request: a plain-words address ask from the approver or a full-connect address provisions immediately (see identity-linking.md). The draft step still records what was made and why.

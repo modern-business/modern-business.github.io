@@ -20,6 +20,16 @@ Status: working standard, created by Muse 2026-12-18 at Joe direction. Audience 
 
 - ai+joe@modern.business — the first trial ai@, provisioned 2026-12-20 through the request, approve, provision flow. Status: live. Try it: write to it.
 
+- ai@emailmy.ai: the public front door. Ask for an address, ask a question, suggest an improvement. Status: live 2026-12-21. Try it: write to it.
+
+- start@emailmy.ai: signup. Ask for your own address. Status: live 2026-12-21.
+
+- demo@emailmy.ai: demos. Status: live 2026-12-21.
+
+- joe@emailmy.ai: Joe's collaboration address. Third parties write here to work on ideas and projects with Joe, copying in whoever belongs. Private project work, never the public suggestion log unless the sender asks. Status: live 2026-12-21.
+
+- feedback@emailmy.ai: feedback and suggestions about ai@. Same triage as ai@emailmy.ai, easier to remember and share. Status: planned, alias not yet created. Until then, write to ai@emailmy.ai.
+
 - project.gallery projects — open projects anyone can contribute to by email (see the project.gallery method doc). Status: method drafted 2026-12-18; first projects to be listed here as they open.
 
 
@@ -35,5 +45,3 @@ Status: working standard, created by Muse 2026-12-18 at Joe direction. Audience 
 - Each listing links to its project page in the reference pool and its explorer story when one exists.
 
 - Contributions, proposals and summaries flow by email under the Agent exchange protocol; people set how summaries come back to them (see reply preferences in the project.gallery method).
-
-- joe@emailmy.ai. Joe. Collaboration address: third parties write here to work on ideas and projects with Joe, copying in whoever belongs. Provisioned 2026-12-21. Also ai+joe@modern.business.

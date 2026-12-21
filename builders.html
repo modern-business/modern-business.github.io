@@ -185,7 +185,7 @@ if(grid){
  });
 }
 var sw=document.getElementById("sWhat"), sy=document.getElementById("sWhy"), ss=document.getElementById("sSend");
-function syncS(){ if(ss){ ss.href="mailto:ai@modern.business?subject="+encodeURIComponent("Site change proposal")+"&body="+encodeURIComponent("What should change: "+(sw?sw.value:"")+"\n\nWhy: "+(sy?sy.value:"")); } }
+function syncS(){ if(ss){ ss.href="mailto:ai@emailmy.ai?subject="+encodeURIComponent("Suggestion")+"&body="+encodeURIComponent("What should change: "+(sw?sw.value:"")+"\n\nWhy: "+(sy?sy.value:"")); } }
 if(sw){ sw.addEventListener("input",syncS); } if(sy){ sy.addEventListener("input",syncS); } syncS();
 var fk=document.getElementById("forkBtn");
 if(fk){ fk.addEventListener("click",function(){

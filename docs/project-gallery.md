@@ -46,4 +46,4 @@ Status: working standard, created by Muse 2026-12-18 at Joe direction. Audience 
 
 ## Suggestions by email (2026-12-21)
 
-Anyone can reply to any project email with an improvement idea. The responder copies it to the project suggestion log, summarizes it, credits the sender, and notifies the owner in the briefing. The standard shape for every project is docs/project-template.md. The ai@ log lives at docs/suggestions.md.
+Anyone can reply to any project email with an improvement idea. The responder copies it to the project suggestion log, summarizes it, credits the sender, and notifies the owner in the briefing. The standard shape for every project is docs/project-template.md. The ai@ log lives at docs/suggestions.md. Mail to a collaboration address is private project work, not a public suggestion, unless the sender asks to make it public (docs/triage.md).

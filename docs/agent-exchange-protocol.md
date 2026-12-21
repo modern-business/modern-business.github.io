@@ -98,8 +98,10 @@ First index lines (2026-12-20):
   (responder). Status: v6.3 applying, bundle pending.
 - ai@ site and provisioning. Owner: Muse. Status: live, trial
   approval pending.
-- emailmy.ai. Owner: Muse. Status: registration in checkout,
-  mail setup plan with Claude after.
+- emailmy.ai. Owner: Muse. Status: live 2026-12-21. DKIM
+  authenticating, catch-all to the ai@ mailbox, ai@, start@,
+  and demo@ aliases live; joe@emailmy.ai provisioned as the
+  collaboration address (named Admin alias still pending).
 - Work ai@ fork. Owner: work Claude. Status: script with Joe,
   tests at work. No data crosses.
 

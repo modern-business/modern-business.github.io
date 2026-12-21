@@ -7,7 +7,8 @@ Every message that reaches an ai@ address gets triaged first, then routed. Same 
 - Signup request. Someone wants an address. Route: intake and draft. Owner self-request provisions at once.
 - Connect. Someone links an address they own. Route: identity connecting.
 - Approval or decline. The owner answering a pending item. Route: act on the matching item, echo what was approved.
-- Suggestion. An improvement idea, in a reply or a new message. Route: project suggestion log, summary, credit, briefing line.
+- Suggestion. An improvement idea for ai@ or a project, sent to a front-door or project address, in a reply or a new message. Route: public suggestion log, one-line summary, credit, briefing line.
+- Collaboration. A third party writing to a collaboration address (joe@emailmy.ai) to work on an idea or project with the owner, often copying in whoever belongs. Route: collaborative reply, file to the project (private), owner copied, thread summary updated. Collaboration mail never enters the public suggestion log unless the sender asks to make it public.
 - Backlog dump. A forward or note to park. Route: person backlog, action items extracted, short confirmation.
 - Sensitive forward. Attachments or sensitive topics. Route: project filing with task list, summary to owner, nothing sent out.
 - Project work. Mail about an existing project. Route: the project owner AI, per the project index.
@@ -20,7 +21,7 @@ Every message that reaches an ai@ address gets triaged first, then routed. Same 
 1. Read the To address. It names whose home or project the mail belongs to.
 2. Read the sender. Owner, connected, stranger, automated.
 3. Read the intent in plain words. No exact phrases.
-4. Match one class. When two fit, the safer one wins: sensitive beats backlog, approval beats question.
+4. Match one class. When two fit, the safer one wins: sensitive beats backlog, approval beats question, collaboration beats suggestion (private beats public). Address purpose breaks ties: an idea sent to a collaboration address is collaboration, an idea sent to a front-door address about improving ai@ is a suggestion.
 5. Route to the flow owner. The owner acts and records what happened.
 
 ## When unsure
@@ -29,7 +30,7 @@ No guessing on approvals, money, or sensitive material. Unclear intent gets one 
 
 ## Global rule
 
-A new domain, address, or project inherits this triage unchanged. Project-specific flows plug in under Project work and Suggestion. Nothing gets its own private intake.
+A new domain, address, or project inherits this triage unchanged. Project-specific flows plug in under Project work, Suggestion, and Collaboration. Nothing gets its own private intake.
 
 ## Smart routing: context before classification (2026-12-21)
 
@@ -49,3 +50,11 @@ Then: classify, route, and name the next steps. The reply fits the address purpo
 - Every person profile carries: conversation summary, open items with dates, address purposes, connection levels, and a dated log.
 - Summaries live in the person's home (profile doc), not in the mailbox. The mailbox is transport. The home is memory.
 - The briefing reads open items and summaries across homes. Nothing important lives only in a thread.
+
+## Acceptance cases
+
+- Third party writes joe@emailmy.ai with an idea, copying a colleague. Class: collaboration. Collaborative reply to all, idea filed to the project, Joe copied, thread summary and open items updated, nothing in the public log.
+- Stranger replies to an ai@ email: "the signup page should ask less." Class: suggestion. One line in the public log with credit, briefing line, answered adopted, queued, or declined.
+- Owner forwards a bill with no note. Class: backlog dump. Filed with action items, short confirmation, deadline in the briefing.
+- Owner asks ai@emailmy.ai for a new account in plain words. Class: signup, owner self-request. Provisioned at once, sender connected, confirmation in thread.
+- Unsure whether an idea is collaboration or suggestion. Private wins: treat as collaboration, ask the sender if they want it in the public log.

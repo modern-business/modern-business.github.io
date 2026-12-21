@@ -91,3 +91,21 @@ Anything touching money or legal terms gets a person too.
 - Who approves when Joe is away. A second approver. Or a queue.
 - What the test must prove before a listing goes live.
 - Whether internal kits get updates. And how. Email works.
+
+## Automated alias creation (2026-12-21)
+
+Approval comes by email or chat, either one counts:
+
+- Email: the approver writes in plain words, any new email. DKIM-gated.
+- Chat: the approver taps approve in chat with Muse. Muse records the approval in the channel with date and item.
+
+On approval, provisioning runs without further steps:
+
+1. Alias created on the operator user (Admin SDK Directory API, service account with domain-wide delegation, alias scope only).
+2. Send-as identity added for the new address.
+3. Home and profile created or updated. Directory listing goes live after the arrival test passes.
+4. Confirmation sent in the request thread. Arrival test mail sent and verified.
+
+Owner self-requests skip the approval step (the ask is the approval). Stranger requests always wait for one of the two approval channels. Every provisioning action logs: who approved, which channel, when, what was created.
+
+Setup (one time): Google Cloud project, service account, domain-wide delegation for the Directory alias scope, key in secure storage. Until that lands, Muse runs the Admin alias step in the browser after a chat approval.

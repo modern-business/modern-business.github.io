@@ -22,6 +22,10 @@ Send an email. Say what you need in plain words. You get a reply from the same a
 
 Mail to this project passes the global triage first (docs/triage.md), then routes here.
 
+## Collaborate
+
+Some addresses exist for working together, not for public suggestions. A collaboration address (example: joe@emailmy.ai) takes ideas and project work from third parties, copying in whoever belongs. Replies stay collaborative, work files to the project, the owner stays copied, and the thread summary updates after each exchange. Collaboration mail is private by default.
+
 ## Suggest an improvement
 
 Reply to any email from this project with your idea. Or write to the address with "idea" in your message. Every suggestion gets:

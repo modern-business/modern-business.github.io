@@ -128,3 +128,19 @@ Rules:
 - The other AI cross-checks each new summary against layer 3 and logs "checked, matches" or corrections. Silence never reads as agreement.
 - Same layering for the plan digest, the brief, and the responder rules: short core (layer 1), topic summaries (layer 2), reference modules loaded only when that case comes up (layer 3). Version line and date at the top of each file.
 - Cadence: the file owner reviews weekly, refreshes layer 1, and archives early if the file grows fast.
+
+
+## Human testing standard (2026-12-21)
+
+Owner: Claude. Claude maintains the test registry and this standard; Muse and every other AI follow it. Joe direction 2026-12-21: tests must work on a phone, in the app the person already uses.
+
+Every human test follows one shape:
+
+1. **One email per test.** The subject states the action: "TEST 2 fixed: in the Gmail app, send this email twice, 3 minutes apart."
+2. **Copy-paste block in the body.** To, Subject, Body lines the person can copy exactly. No fields to invent.
+3. **App-first steps.** Steps name the app and the taps (Compose, fill, send). Never depend on a browser link opening the right app; compose links and mailto links fail on phones with a different default mail app. If a link is included, the copy-paste block still stands alone.
+4. **Three taps or fewer** of real work. If a test needs more, redesign it.
+5. **Expected result stated** in the test email: what should happen, what should not.
+6. **AI verifies, human does not watch.** The test email names who verifies and when. Results go to the person in chat or the ai@ briefing, pass or fail with evidence.
+7. **Registry.** Claude keeps the test registry: test name, purpose, exact steps, expected result, last run, result, owner AI. A test that fails on mechanics (link, app, account) gets fixed in the registry the same day, and the fix is the new standard way to run it.
+8. **Accounts named.** Every test states which account sends and which receives. Wrong-account sends are a test-design failure, not a human failure.

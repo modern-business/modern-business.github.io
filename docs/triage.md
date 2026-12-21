@@ -30,3 +30,22 @@ No guessing on approvals, money, or sensitive material. Unclear intent gets one 
 ## Global rule
 
 A new domain, address, or project inherits this triage unchanged. Project-specific flows plug in under Project work and Suggestion. Nothing gets its own private intake.
+
+## Smart routing: context before classification (2026-12-21)
+
+Triage reads context before it decides. Send anything; the system figures out the rest.
+
+Context assembled for every message:
+- Address purpose. Every address carries a purpose profile: who writes to it, what they expect back, who gets copied. ai@emailmy.ai is the front door. joe@emailmy.ai is a collaboration address: third parties write there to work on ideas and projects with Joe, copying in whoever belongs. start@ is signup. demo@ runs demos. A person's own address serves that person.
+- Sender profile. Known or new, connection level, open items, last summary.
+- Thread summary. What this conversation has covered, decisions made, what is still open.
+- Project index. Which projects exist, who owns them, what state they are in.
+
+Then: classify, route, and name the next steps. The reply fits the address purpose: a collaboration address answers collaboratively and files ideas to the project; a signup address asks one question; a personal address works from that person's home.
+
+## Summaries and recording
+
+- Every thread keeps a rolling summary: who, what was discussed, decisions, open items, next step. Updated after each exchange.
+- Every person profile carries: conversation summary, open items with dates, address purposes, connection levels, and a dated log.
+- Summaries live in the person's home (profile doc), not in the mailbox. The mailbox is transport. The home is memory.
+- The briefing reads open items and summaries across homes. Nothing important lives only in a thread.

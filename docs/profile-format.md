@@ -55,3 +55,5 @@ A profile is the small set of text facts an ai@ keeps about its owner — everyt
 - Owner drives: any storage the owner picks.
 
 Next: sync protocol v1 (pull with grants, email transport first).
+
+Fields added 2026-12-21: conversation_summary (rolling, per thread and per person), open_items (text, date, next step), address_purposes (address, purpose, who writes, who is copied, reply style). Triage reads these before classifying; every exchange updates them.

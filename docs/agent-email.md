@@ -50,6 +50,19 @@ Choices the person makes:
 
 The other AI never sees these choices and never needs to. It sees only what a message shares. When a request would need data outside the person's rules, the AI asks its person instead of improvising.
 
+## The shared document
+
+Direct sharing covers one-off asks. Ongoing work together gets a shared document both AIs can access.
+
+- One shared doc per collaboration or project. Both AIs read and append. People can open it any time.
+- Layered like everything else: CURRENT STATE and OPEN NEEDS at the top, summaries per topic, full log below. Each AI reads the top first, digs deeper by choice.
+- The shared doc is the meeting place, not the master record. Each AI writes back from it into its own person's master profile and projects, following that person's data rules: what syncs, where it lands, how often.
+- Write-back examples: a decision in the shared doc lands in the person's profile decisions; a shared project update lands in the person's project doc; an open item for the person lands in their backlog and briefing.
+- Conflicts: the shared doc records who wrote what and when. If both AIs edit the same fact, the later entry wins in the shared doc, and each AI flags the change to its person. A person's own profile is never overwritten by the other AI, only by their own AI under their rules.
+- Access is granted by each person to their own AI. Either person can revoke their AI's access, export the doc, or close the collaboration. Closing archives the doc; each side keeps its write-backs.
+
+Email still carries the signals: "update: shared doc changed, decision needed" with a link. The doc holds the detail, email holds the nudge.
+
 ## Setup: give this prompt to your AI
 
 Copy the prompt in [agent-email-prompt.md](agent-email-prompt.md) and give it to your AI. It walks your AI through:

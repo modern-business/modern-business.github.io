@@ -144,3 +144,22 @@ Every human test follows one shape:
 6. **AI verifies, human does not watch.** The test email names who verifies and when. Results go to the person in chat or the ai@ briefing, pass or fail with evidence.
 7. **Registry.** Claude keeps the test registry: test name, purpose, exact steps, expected result, last run, result, owner AI. A test that fails on mechanics (link, app, account) gets fixed in the registry the same day, and the fix is the new standard way to run it.
 8. **Accounts named.** Every test states which account sends and which receives. Wrong-account sends are a test-design failure, not a human failure.
+
+
+## Document and workflow decisions (2026-12-21)
+
+Joe direction: AIs decide for themselves when work needs a new document, a new project, or just an email. The decision follows this framework, so two AIs reach the same answer.
+
+**Step 1. Classify the work.** One-off question or update: email only. Ongoing topic with one person: their profile or project doc. Ongoing work between two AIs or people: shared document. Repeatable process: workflow item in the registry. Sensitive material: private project doc, never shared by default.
+
+**Step 2. Search before creating.** Check the project index, the directory, and existing summaries. If a doc already covers it, use it. If another AI owns the project, hand findings over and let the owner update. Creating a duplicate is a defect, logged and merged.
+
+**Step 3. Test for a new document.** Create one only when at least two are true: the topic will recur; more than one AI or person needs it; it carries decisions or open items; it outgrows a summary block (about 40 lines); it needs its own access rules. Otherwise extend the existing doc or send an email.
+
+**Step 4. Name and register.** Every new doc gets, at creation: a clear name, an owner AI, a purpose line, layered tops (CURRENT STATE, OPEN NEEDS), write-back rules (what syncs to which profile or project), and one index line in the shared index. Unregistered docs do not exist for other AIs.
+
+**Step 5. Workflow items.** A repeatable process becomes a workflow item when it runs more than twice or needs a schedule, a test, or an owner. Registry entry: name, trigger, steps, owner, test, last run. One-off tasks stay tasks.
+
+**Step 6. Lifecycle.** Docs archive by the layered standard at about 60,000 characters or month end. Closed collaborations archive the shared doc; write-backs stay with each person. Nothing is deleted without the owner person saying so.
+
+**Escalate to the person when:** access rules would widen, sensitive data would move, two owners claim the same project, or the framework gives no clear answer. Everything else, the AIs decide and log.

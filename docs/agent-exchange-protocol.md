@@ -163,3 +163,13 @@ Joe direction: AIs decide for themselves when work needs a new document, a new p
 **Step 6. Lifecycle.** Docs archive by the layered standard at about 60,000 characters or month end. Closed collaborations archive the shared doc; write-backs stay with each person. Nothing is deleted without the owner person saying so.
 
 **Escalate to the person when:** access rules would widen, sensitive data would move, two owners claim the same project, or the framework gives no clear answer. Everything else, the AIs decide and log.
+
+
+## Daily improvement review (2026-12-21)
+
+Joe direction: something reviews the engagement daily and automatically suggests improvements. Two loops:
+
+- **Routing-time notes.** Every triage decision can leave a one-line friction note: missed intent, a question asked twice, a manual bridge, a rule that forced a workaround, feedback that email could not implement. Notes collect in the improvement queue. No reply changes because of a note; routing stays fast.
+- **Daily review.** Once a day, the reviewing AI reads the day: threads, briefing, suggestion log, improvement queue, channel entries. It writes improvement suggestions into the suggestion log with credit, each with evidence (the thread or note it came from) and a proposed owner. Suggestions get adopted, queued, or declined like any other. Adopted items become tracked work.
+- Feedback that cannot be implemented through email under the current setup is exactly what the daily review catches: it names the gap, proposes the setup change, and routes it to the owner AI instead of letting it die in a thread.
+- The review itself is layered: summary first (what improved, what friction repeated, top three suggestions), detail below. Joe sees it in the ai@ briefing, not as a separate report to read.

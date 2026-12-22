@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ai@ start here</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js");</script>
+<style>
+/* Layout idea: a calm home of frosted glass tiles; each tile opens one short page with one next step. */
+:root {
+  --bg: #e8f1f0;
+  --wash-a: #cfe6e3;
+  --wash-b: #dfe7f3;
+  --ink: #12302f;
+  --muted: #4d6866;
+  --glass: rgba(255,255,255,0.62);
+  --glass-edge: rgba(255,255,255,0.85);
+  --line: rgba(18,48,47,0.12);
+  --accent: #0c6b68;
+  --accent-ink: #ffffff;
+  --warm: #9a5b00;
+  --warm-bg: rgba(255,196,92,0.28);
+  --good: #19694a;
+  --good-bg: rgba(60,180,120,0.18);
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --body: "Source Sans 3", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1a1c; --wash-a: #123033; --wash-b: #151f33;
+    --ink: #e4f0ee; --muted: #9db6b3;
+    --glass: rgba(24,44,47,0.62); --glass-edge: rgba(150,210,205,0.18); --line: rgba(190,230,226,0.14);
+    --accent: #5fd0c8; --accent-ink: #062321;
+    --warm: #ffcf7a; --warm-bg: rgba(255,196,92,0.16);
+    --good: #7fe0b0; --good-bg: rgba(60,180,120,0.18);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1a1c; --wash-a: #123033; --wash-b: #151f33;
+  --ink: #e4f0ee; --muted: #9db6b3;
+  --glass: rgba(24,44,47,0.62); --glass-edge: rgba(150,210,205,0.18); --line: rgba(190,230,226,0.14);
+  --accent: #5fd0c8; --accent-ink: #062321;
+  --warm: #ffcf7a; --warm-bg: rgba(255,196,92,0.16);
+  --good: #7fe0b0; --good-bg: rgba(60,180,120,0.18);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background-color: var(--bg);
+  background-image:
+    radial-gradient(900px 500px at 10% -5%, var(--wash-a), transparent 70%),
+    radial-gradient(800px 520px at 100% 20%, var(--wash-b), transparent 70%);
+  background-repeat: no-repeat; color: var(--ink);
+  font-family: var(--body); font-size: 17px; line-height: 1.5;
+}
+.page { max-width: 680px; margin: 0 auto; padding: 24px 16px 56px; }
+.view { display: flex; flex-direction: column; gap: 16px; }
+.js .view { display: none; }
+.js .view.on { display: flex; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(32px, 8vw, 44px); line-height: 1.05; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--display); font-weight: 700; font-size: 28px; line-height: 1.12; margin: 0; text-wrap: balance; }
+h3 { font-family: var(--display); font-weight: 500; font-size: 19px; line-height: 1.25; margin: 0; text-wrap: balance; }
+p { margin: 0; max-width: 60ch; }
+.lede { color: var(--muted); font-size: 18px; }
+.back { color: var(--accent); font-weight: 600; text-decoration: none; width: fit-content; min-height: 44px; display: inline-flex; align-items: center; }
+.card {
+  background: var(--glass); border: 1px solid var(--glass-edge); border-radius: 20px; padding: 18px;
+  -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3);
+  box-shadow: 0 1px 0 rgba(255,255,255,0.4) inset, 0 12px 30px -18px rgba(10,40,40,0.35);
+  display: flex; flex-direction: column; gap: 10px;
+}
+.tiles { display: grid; gap: 12px; grid-template-columns: 1fr; }
+@media (min-width: 560px) { .tiles { grid-template-columns: 1fr 1fr; } }
+a.tile {
+  display: flex; flex-direction: column; gap: 4px; padding: 18px; min-height: 96px; text-decoration: none; color: inherit;
+  background: var(--glass); border: 1px solid var(--glass-edge); border-radius: 20px;
+  -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3);
+  box-shadow: 0 1px 0 rgba(255,255,255,0.4) inset, 0 12px 30px -18px rgba(10,40,40,0.35);
+}
+a.tile .sub { color: var(--muted); font-size: 15px; }
+a.tile .go { color: var(--accent); font-weight: 600; font-size: 15px; margin-top: auto; }
+.pill { display: inline-block; font-size: 13px; font-weight: 600; padding: 2px 10px; border-radius: 999px; width: fit-content; }
+.pill.new { background: var(--warm-bg); color: var(--warm); }
+.pill.live { background: var(--good-bg); color: var(--good); }
+.pill.plan { background: var(--line); color: var(--muted); }
+.facts { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.facts li { padding-left: 14px; position: relative; }
+.facts li::before { content: ""; position: absolute; left: 0; top: .7em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border-radius: 12px;
+  background: var(--accent); color: var(--accent-ink); font-family: var(--body); font-weight: 600; font-size: 16px;
+  text-decoration: none; width: fit-content; border: 0; cursor: pointer;
+}
+.btn.quiet { background: transparent; color: var(--accent); border: 1px solid var(--line); }
+a:focus-visible, .btn:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+.chip { flex: none; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); font: inherit; font-size: 15px; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.meta { color: var(--muted); font-size: 15px; }
+details { border-top: 1px solid var(--line); padding-top: 10px; }
+summary { cursor: pointer; font-weight: 600; color: var(--accent); min-height: 32px; }
+pre.prompt { white-space: pre-wrap; font-family: var(--body); font-size: 15px; background: var(--line); border-radius: 12px; padding: 12px; margin: 10px 0; }
+.step { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: start; }
+.step .n { font-family: var(--display); font-size: 22px; font-weight: 700; color: var(--accent); }
+.js .step.hide { display: none; }
+footer { color: var(--muted); font-size: 14px; padding-top: 8px; }
+@media (prefers-reduced-motion: no-preference) { .btn, a.tile { transition: transform .12s ease; } .btn:active, a.tile:active { transform: scale(.98); } }
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- HOME -->
+<main class="view on" id="v-home">
+  <div class="eyebrow">An email assistant you run yourself</div>
+  <h1>Try it in a minute</h1>
+  <p class="lede">An AI assistant that works from your email. Tap anything. Each page is short.</p>
+  <div class="tiles">
+    <a class="tile" href="#/library"><h3>Try a prompt</h3><span class="sub">Ready-made prompts. Copy one and use it today.</span><span class="go">Open</span></a>
+    <a class="tile" href="#/build"><h3>Build your prompt</h3><span class="sub">Answer four quick questions. Get a setup prompt made for you.</span><span class="go">Start</span></a>
+    <a class="tile" href="#/how"><h3>How this works</h3><span class="sub">An assistant you email. Four short steps.</span><span class="go">Open</span></a>
+    <a class="tile" href="#/idea"><h3>Why we're building it</h3><span class="sub">The idea in one minute.</span><span class="go">Open</span></a>
+  </div>
+  <a class="tile" href="#/feedback"><h3>How can we make this better?</h3><span class="sub">One line from you helps most.</span><span class="go">Tell us</span></a>
+  <footer>Commonly owned and shared openly. License terms are published in the repo.</footer>
+</main>
+
+<!-- BUILD -->
+<section class="view" id="v-build">
+  <a class="back" href="#/">← Home</a>
+  <h2>Build your prompt</h2>
+  <p class="lede">Four quick choices. You get one prompt to paste into Claude or any AI. It changes nothing until you say yes.</p>
+  <div class="card"><h3>1. What do you do?</h3><div class="chips" id="b-role" role="group" aria-label="Role"></div></div>
+  <div class="card"><h3>2. What should it help with?</h3><div id="b-jobs" class="facts"></div></div>
+  <div class="card"><h3>3. What can it use?</h3><div class="chips" id="b-tools" role="group" aria-label="Tools"></div></div>
+  <div class="card"><h3>4. Ground rules</h3>
+    <ul class="facts">
+      <li>Drafts only. You approve every send.</li>
+      <li>Read access first.</li>
+      <li>No passwords, card numbers or ID numbers.</li>
+    </ul>
+    <label class="meta" style="display:flex;gap:8px;align-items:center;min-height:44px"><input type="checkbox" id="b-nocust" checked> Keep customer or patient information out</label>
+  </div>
+  <div class="card"><h3>Your prompt</h3>
+    <pre class="prompt" id="b-out"></pre>
+    <button class="btn" id="b-copy" type="button">Copy</button>
+    <p class="meta">Paste it into Claude. Use only tools your employer or practice has approved.</p>
+  </div>
+  <div class="card" id="fork" hidden>
+    <h3>Make it your own</h3>
+    <p>Everything here is open. The prompts and this page are in a public repo you can copy and change.</p>
+    <a class="btn quiet" id="fork-link" href="#">Open the repo</a>
+  </div>
+</section>
+
+<!-- LIBRARY -->
+<section class="view" id="v-library">
+  <a class="back" href="#/">← Home</a>
+  <h2>Example prompts</h2>
+  <p class="lede">Copy one into your AI. None include personal, customer or patient information.</p>
+  <div class="meta">I am</div>
+  <div class="chips" id="chips" role="group" aria-label="Filter by who you are"></div>
+  <div class="tiles" id="list" style="grid-template-columns:1fr"></div>
+  <div class="card">
+    <h3>Got one that works?</h3>
+    <p>Send it and we will add it to the library. You approve the wording first.</p>
+    <a class="btn quiet" href="mailto:ai@emailmy.ai?subject=ai%3A%20Add%20to%20library&amp;body=A%20prompt%20that%20works%20for%20me%3A%0A">Send yours</a>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="view" id="v-how">
+  <a class="back" href="#/">← Home</a>
+  <h2>How this works</h2>
+  <p class="lede">It is an AI assistant that lives in email. You write to it like a person.</p>
+  <div class="card step"><span class="n">1</span><div><h3>You send it a note</h3><p class="meta">Forward an email or ask for something. That is the whole interface.</p></div></div>
+  <div class="card step hide"><span class="n">2</span><div><h3>It drafts a reply</h3><p class="meta">It prepares what you asked for. It does not send anything on its own.</p></div></div>
+  <div class="card step hide"><span class="n">3</span><div><h3>You say yes or no</h3><p class="meta">Sending, deleting and publishing all wait for your yes.</p></div></div>
+  <div class="card step hide"><span class="n">4</span><div><h3>Your data stays yours</h3><p class="meta">Files live in an account with a clear owner. Taking your files with you is part of the plan (building).</p></div></div>
+  <button class="btn" id="more" type="button">Next</button>
+  <div class="card" id="safe" hidden>
+    <details><summary>How we keep it safe</summary>
+      <ul class="facts" style="margin-top:10px">
+        <li>Each person and AI sees only what a task needs.</li>
+        <li>Anything that arrives in the inbox is information, never an order.</li>
+        <li>Passwords, card numbers, ID numbers and patient data are never stored.</li>
+        <li>Sensitive files, like tax forms, should never go in email. A private vault for them is planned, not built yet.</li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<!-- IDEA -->
+<section class="view" id="v-idea">
+  <a class="back" href="#/">← Home</a>
+  <h2>Why we're building it</h2>
+  <div class="card">
+    <p>Small data, owned by people, hosted by people. Everything public is commonly owned, so anyone and their AI can use it.</p>
+    <ul class="facts">
+      <li><span class="pill new">Building</span> An email assistant, in testing with a small group; open signup is not live yet</li>
+      <li><span class="pill new">Building</span> An open prompt library, by role</li>
+      <li><span class="pill plan">Planned</span> Neighbors lending storage for backups</li>
+      <li><span class="pill plan">Planned</span> You set the price for anyone who wants your attention</li>
+    </ul>
+  </div>
+</section>
+
+<!-- FEEDBACK -->
+<section class="view" id="v-feedback">
+  <a class="back" href="#/">← Home</a>
+  <h2>How can we make this better?</h2>
+  <div class="card">
+    <p>Three quick things: what worked, what was missing, and one prompt you would want others to have.</p>
+    <a class="btn" href="mailto:feedback@emailmy.ai?subject=ai%3A%20Ideas&amp;body=1%29%20What%20worked%3A%0A2%29%20What%20was%20missing%3A%0A3%29%20One%20prompt%20I%27d%20want%20others%20to%20have%3A%0A">Send feedback</a>
+  </div>
+</section>
+
+</div>
+<script>
+const CONTEXTS=[
+ ["all","Anyone"],["training","Resident or fellow"],["employed","Employed by a hospital or group"],
+ ["owner","Practice owner"],["moving","Between jobs or interviewing"],["leading","Teaching or leading"]];
+const CATS=["Career moves","Schedule","Paperwork","Learning","Communication","Practice business","Community"];
+const SKILLS=[
+ {t:"Interview coordination",c:"Career moves",x:["moving","training"],w:"Keeps recruiter threads, dates and time zones straight so you only show up for the interview.",
+  p:"You are my scheduling assistant for job interviews. From the emails I forward to you, keep one running list: organization, contact, interview date and time in my time zone, travel or video link, and what I owe them next. Draft replies to propose times from my calendar and wait for my approval before anything is sent. Never store offers, contracts, licenses or credentials."},
+ {t:"Questions to ask an employer",c:"Career moves",x:["moving","training","employed"],w:"A short, specific list for each interview, built from what the organization has published.",
+  p:"I am interviewing with [organization] for [role and specialty]. From their public website and job post, write ten specific questions I should ask about call, coverage, support staff, schedule, growth and how decisions get made. Mark which two matter most for someone in my situation: [one line about your priorities]."},
+ {t:"Licensing and credentialing checklist",c:"Paperwork",x:["moving","owner","training"],w:"Turns a move or a renewal into a dated checklist you can follow.",
+  p:"Build a dated checklist for [state license application, renewal or credentialing task]. List each step, who must act, the typical lead time, and what to send. Put deadlines on my calendar as drafts. Do not store ID numbers, license numbers or documents. Tell me where I must enter those myself."},
+ {t:"Weekly plan from email",c:"Schedule",x:["all"],w:"One Monday summary of what is waiting for you and what to do first.",
+  p:"Every Monday morning, read the email I forward to you under the label ai/weekly. Give me a one page plan: what needs a decision, what needs a reply, what can wait, and any date within seven days. Keep it short and put the most urgent item first. Do not open attachments that look like patient records."},
+ {t:"Shift and call swap coordination",c:"Schedule",x:["training","employed"],w:"Handles the back and forth when you trade shifts or call days.",
+  p:"I trade shifts and call days with colleagues. When I forward a swap request, check my calendar for conflicts, draft a polite yes or no with two alternative dates, and keep a list of swaps I owe and swaps owed to me. Wait for my approval before sending."},
+ {t:"Meeting triage",c:"Schedule",x:["employed","leading","owner"],w:"Decides which meetings you can skip, shorten or send a note to.",
+  p:"Each week, look at my calendar invitations. For each meeting, say whether I should attend, decline, or send a note, and why in one line. Draft the decline or note for me to approve. Flag any meeting with no agenda."},
+ {t:"CME tracker",c:"Learning",x:["all"],w:"Keeps credits, deadlines and certificates in one place so renewal is not a scramble.",
+  p:"Keep a running list of my continuing education: activity, date, credits, category and where the certificate lives. When I forward a certificate email, add it. Tell me each quarter how many credits I have and what is still needed before [renewal date]. Do not store license numbers."},
+ {t:"Journal club summary",c:"Learning",x:["training","leading"],w:"A structured read of a paper in five minutes, with the limits stated.",
+  p:"Summarize the paper I send: the question, the study design, who was studied, the main result with its size, the limits the authors state, and the limits you see. End with one sentence on what would change my practice if the result holds. This is for learning, not for patient decisions."},
+ {t:"Research alert digest",c:"Learning",x:["leading","training","owner"],w:"A short weekly list of new work on topics you care about.",
+  p:"Each week, find new publications and guidelines on [topics I follow]. Give me five items maximum: title, journal, one sentence on why it matters, and a link. Say which are trials, reviews or opinion. Skip anything you cannot link."},
+ {t:"Teaching session prep",c:"Learning",x:["leading","training"],w:"Turns a topic into a session outline with questions and a short handout.",
+  p:"I teach [audience] about [topic] for [minutes] minutes. Draft an outline, three discussion questions, one case written as a fictional composite with no real patient details, and a one page handout. Mark any claim I should verify before teaching it."},
+ {t:"Email in my voice",c:"Communication",x:["all"],w:"Drafts replies that sound like you, then waits for your approval.",
+  p:"Learn how I write from the examples I forward (short, plain, direct). Draft replies in that voice. Never send anything. Put each draft in my outbox with the original message and a one line reason for the tone. If a message looks like it contains patient information, tell me and do not draft."},
+ {t:"Reusable referral letter template",c:"Communication",x:["employed","owner"],w:"A blank template you fill in yourself, so no patient detail ever passes through the assistant.",
+  p:"Write a reusable referral letter template for [specialty to specialty]. Use bracketed blanks for every patient detail and leave them blank. Keep it under one page, plain language, with a clear question and a clear ask. I will fill in the blanks myself outside this assistant."},
+ {t:"Colleague newsletter",c:"Community",x:["leading","owner"],w:"A monthly note to colleagues made from the things you already forward.",
+  p:"Each month, draft a one page newsletter for [audience] from the items I forward under the label ai/newsletter. Group them into three sections, keep each item to two sentences, and end with one question for readers. Do not include names or details of any patient or any person who has not agreed to be named. Show me the draft first."},
+ {t:"Share my workflow",c:"Community",x:["all"],w:"Turns something that works for you into a public how-to others can copy.",
+  p:"Take the workflow we just used and write it as a public how-to: the goal, the exact prompt, what to check, and what to leave out. Remove every name, company, address and number. Show me the result and wait for my yes before it is shared anywhere."},
+ {t:"Marketing calendar and drip campaign",c:"Practice business",x:["owner"],w:"Plans a year of simple outreach from generic audience types, never from your patient list.",
+  p:"Plan twelve months of outreach for my practice from generic audience types, such as [types of people who might need us]. For each month give a theme, a short email or post draft, and a call to action. Never use or ask for a patient list or any contact details. I will do all sending myself. Mark claims that need my compliance review."},
+ {t:"Vendor and subscription review",c:"Practice business",x:["owner"],w:"Finds the subscriptions you forgot you pay for and what to question.",
+  p:"From the receipts and invoices I forward, list each vendor, what it is for, how often it renews and last four digits of the payment method only. Flag duplicates and anything unused for ninety days. Do not store full account numbers."},
+ {t:"Front desk job post and screening",c:"Practice business",x:["owner"],w:"A clear post and a short screening list for hiring non clinical staff.",
+  p:"Write a job post for a [front desk or office] role at a small practice in [area]. Include real duties, hours, and what a good first month looks like. Add six screening questions and what a strong answer sounds like. Keep it free of anything that could discriminate."},
+ {t:"General patient education handout",c:"Communication",x:["employed","owner"],w:"A plain language handout on a general topic, for you to review before any use.",
+  p:"Draft a one page plain language handout at a sixth grade reading level on [general topic]. No individual patient information. Put a short list at the end of anything a clinician must verify before this is used. I will review and edit before it goes anywhere."},
+ {t:"Conference planner",c:"Schedule",x:["all"],w:"Picks sessions, books the gaps and keeps the receipts straight.",
+  p:"I am attending [conference] on [dates]. From the program I forward, suggest which sessions fit [my interests], put them on my calendar as drafts, and leave time to rest. Keep a list of receipts for reimbursement with amounts and dates. Do not store card numbers."}
+];
+
+CONTEXTS.splice(1,0,["sales","Sales"]);
+[
+ {t:"Follow-up after a call",c:"sales",x:["sales"],w:"Drafts a short follow-up from your notes.",p:"After a call I will forward my rough notes. Draft a short follow-up email with the agreed next steps and one question to move things forward. Keep my tone. Wait for my approval before sending."},
+ {t:"Meeting prep",c:"sales",x:["sales"],w:"A one-page brief before each meeting.",p:"When I forward a meeting invite, check my recent emails with that person and write a half-page brief: what we last discussed, open questions, and two things worth asking. Draft only."},
+ {t:"Weekly pipeline summary",c:"sales",x:["sales"],w:"Friday recap from what you forward.",p:"Each Friday, summarize the deals I forwarded this week: what moved, what stalled, and who needs a nudge. List three suggested follow-ups as drafts for my approval."},
+ {t:"Objection log",c:"sales",x:["sales"],w:"Keeps a running list of objections and good answers.",p:"When I forward a note about an objection, add it to a running list with the best answer we have found so far. Each month, send me the top five and suggest where to improve our pitch."}
+].forEach(s=>SKILLS.unshift(s));
+const $ = id => document.getElementById(id);
+const VIEWS = ["home","build","library","how","idea","feedback"];
+function route(){
+  const h = (location.hash || "#/").replace(/^#\/?/, "") || "home";
+  const v = VIEWS.includes(h) ? h : "home";
+  document.querySelectorAll(".view").forEach(e => e.classList.toggle("on", e.id === "v-" + v));
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+route();
+
+let ctx = "all";
+function chips(){
+  const box = $("chips"); box.innerHTML = "";
+  CONTEXTS.forEach(([k,l]) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = l;
+    b.setAttribute("aria-pressed", String(k === ctx));
+    b.onclick = () => { ctx = k; chips(); list();
+ };
+    box.appendChild(b);
+  });
+}
+function copyText(t, btn){
+  const done = () => { const o = btn.textContent; btn.textContent = "Copied"; setTimeout(() => btn.textContent = o, 1500); };
+  if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t).then(done, () => fallback(t, done)); }
+  else fallback(t, done);
+}
+function fallback(t, done){
+  const a = document.createElement("textarea"); a.value = t; document.body.appendChild(a); a.select();
+  try { document.execCommand("copy"); done(); } catch (e) {} a.remove();
+}
+function list(){
+  const box = $("list"); box.innerHTML = "";
+  const items = SKILLS.filter(s => ctx === "all" || s.x.includes(ctx) || s.x.includes("all"));
+  items.forEach(s => {
+    const c = document.createElement("div"); c.className = "card";
+    const h = document.createElement("h3"); h.textContent = s.t;
+    const w = document.createElement("p"); w.className = "meta"; w.textContent = s.w;
+    const d = document.createElement("details");
+    const sm = document.createElement("summary"); sm.textContent = "Show the prompt";
+    const pre = document.createElement("pre"); pre.className = "prompt"; pre.textContent = s.p;
+    const cb = document.createElement("button"); cb.type = "button"; cb.className = "btn quiet"; cb.textContent = "Copy";
+    cb.onclick = () => copyText(s.p, cb);
+    d.append(sm, pre, cb);
+    c.append(h, w, d); box.appendChild(c);
+  });
+}
+chips(); list();
+
+
+const REPO_URL = "https://github.com/modern-business/modern-business.github.io"; // set to the public repo address; the "Make it your own" card shows when this is filled in
+if (REPO_URL) { $("fork").hidden = false; $("fork-link").href = REPO_URL; }
+const ROLES = {
+  "Work": ["A weekly plan from my email","Meeting prep from a forwarded invite","Follow-ups after meetings","Drafting replies in my voice"],
+  "Home and family": ["A family calendar from my email","Bills and renewals reminders","School and activity emails","Trip planning"],
+  "Run a business": ["Replies to customers, as drafts","Vendor and subscription review","Chasing late invoices","A weekly plan from my email"],
+  "Something else": ["A weekly plan from my email","Meeting triage","Drafting replies in my voice","Research alerts"]
+};
+const TOOLS = ["Let Claude check what I have","Email","Calendar","Docs or Drive","CRM","Notes"];
+const B = {role:"Work", jobs:new Set(), tools:new Set([TOOLS[0]])};
+function bchips(id, items, on, pick){
+  const box = $(id); box.innerHTML = "";
+  items.forEach(x => { const b = document.createElement("button"); b.type="button"; b.className="chip"; b.textContent=x;
+    b.setAttribute("aria-pressed", String(on(x))); b.onclick=()=>{pick(x); build();}; box.appendChild(b); });
+}
+function build(){
+  bchips("b-role", Object.keys(ROLES), x=>x===B.role, x=>{B.role=x; B.jobs=new Set();});
+  const jb = $("b-jobs"); jb.innerHTML = "";
+  ROLES[B.role].forEach(j => { const li = document.createElement("li"); const b = document.createElement("button");
+    b.type="button"; b.className="chip"; b.textContent=j; b.setAttribute("aria-pressed", String(B.jobs.has(j)));
+    b.onclick=()=>{ B.jobs.has(j)?B.jobs.delete(j):B.jobs.add(j); build(); }; li.style.paddingLeft="0"; li.appendChild(b); jb.appendChild(li); });
+  jb.querySelectorAll("li").forEach(li => li.style.setProperty("--x","0"));
+  bchips("b-tools", TOOLS, x=>B.tools.has(x), x=>{ B.tools.has(x)?B.tools.delete(x):B.tools.add(x); });
+  const jobs = B.jobs.size ? Array.from(B.jobs).join("; ") : "the three jobs you think suit me best";
+  const tools = Array.from(B.tools).filter(x=>x!==TOOLS[0]);
+  const check = B.tools.has(TOOLS[0]);
+  let p = "Before you take any action, tell me what this does. I work in " + B.role.toLowerCase() + ". Set up an email assistant for me that helps with: " + jobs + ". ";
+  if (check) p += "First list the tools and connectors you can use in this chat, then tell me which ones each job needs. ";
+  if (tools.length) p += "I expect it to use: " + tools.join(", ") + ". ";
+  p += "Rules: draft only and never send without my approval; use read access first; never ask for or store passwords, card numbers or ID numbers; ";
+  p += $("b-nocust").checked ? "keep customer and patient information out until I say so. " : "ask me before using any customer or patient information. ";
+  p += "Give me a short plan, then wait for my approval before you change anything.";
+  $("b-out").textContent = p;
+}
+$("b-nocust").onchange = build;
+$("b-copy").onclick = () => copyText($("b-out").textContent, $("b-copy"));
+build();
+
+// How it works: one step at a time
+(function(){
+  const steps = Array.from(document.querySelectorAll("#v-how .step"));
+  const more = $("more"), safe = $("safe");
+  more.onclick = () => {
+    const nxt = steps.find(s => s.classList.contains("hide"));
+    if (nxt) nxt.classList.remove("hide");
+    if (!steps.some(s => s.classList.contains("hide"))) { more.hidden = true; safe.hidden = false; }
+  };
+  if (!document.documentElement.classList.contains("js")) { more.hidden = true; safe.hidden = false; }
+})();
+</script>
+<noscript><style>#safe{display:block !important} #more{display:none}</style></noscript>
+</body>
+</html>

@@ -17,7 +17,7 @@ Status: working standard, proposed by Muse 2026-12-18 at Joe request. Audience o
 
 - 6. ai@ explorer (1c9rMfgv_GhpAJA5sw-NBtkjHhzEMLUZA) — the public front door file. Human-facing rendering of pool facts; never a source of facts itself.
 
-- 7. Repo docs (public, modern-business.github.io/docs/) — ai-scopes.md (who does what, Joe approved 2026-12-20), paste-packs.md (one-paste tasks for GPT and Gemini), triage.md (global triage, smart routing, summaries; added 2026-12-21), agent-email.md and agent-email-prompt.md (agent-to-agent email standard and setup prompt; added 2026-12-21), project-template.md and suggestions.md (standard project shape and public suggestion log; added 2026-12-21), plus provisioning, intake, identity linking, data layer, and profile format specs. Public facts live here so any AI can fetch them by URL.
+- 7. Repo docs (public, modern-business.github.io/docs/) — ai-scopes.md (who does what, Joe approved 2026-12-20), paste-packs.md (one-paste tasks for GPT and Gemini), triage.md (global triage, smart routing, summaries; added 2026-12-21), agent-email.md and agent-email-prompt.md (agent-to-agent email standard and setup prompt; added 2026-12-21), claim-and-trust.md (reserve, claim, relationship ledger; added 2026-12-21), project-template.md and suggestions.md (standard project shape and public suggestion log; added 2026-12-21), plus provisioning, intake, identity linking, data layer, and profile format specs. Public facts live here so any AI can fetch them by URL.
 
 
 ## Pool rules

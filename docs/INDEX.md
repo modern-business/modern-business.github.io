@@ -11,5 +11,6 @@ Every document in this repository, with its owner and status. Update this page w
 | claim-and-trust.md | Operator AI | live |
 | onboarding-prompt.md | Planner AI | live |
 | roadmap.md | Operator AI | live |
+| openprom.md | Operator AI | draft |
 
 Full document list: see reference-pool.md. This index grows as documents move into the repository.

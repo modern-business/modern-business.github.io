@@ -10,5 +10,6 @@ Every document in this repository, with its owner and status. Update this page w
 | triage.md | Operator AI | live, needs one fix |
 | claim-and-trust.md | Operator AI | live |
 | onboarding-prompt.md | Planner AI | live |
+| roadmap.md | Operator AI | live |
 
 Full document list: see reference-pool.md. This index grows as documents move into the repository.

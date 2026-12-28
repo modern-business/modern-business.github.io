@@ -15,18 +15,18 @@ Someone can reserve an address for someone else. The other person claims it. Eve
 Every reserve, invite, claim, and connect writes a ledger line: who, whom, what, when.
 
 - **Private ledger:** each person's own record, in their profile. Full detail. Only they and their AI see it.
-- **Public ledger:** only what both sides agree to show. Example: "Austin joined, invited by Joe." Either side can hide a line; hiding removes it from public view, the private record stays.
+- **Public ledger:** only what both sides agree to show. Example: "A member joined, invited by the owner." Either side can hide a line; hiding removes it from public view, the private record stays.
 - **Connected does not mean public.** A connection is private by default. It becomes public only when both sides choose to show it, per relationship, and either side can unshow it. Nothing about a private connection leaks: not the fact of it, not counts derived from it that would reveal it.
 - **Trust influence, not scores.** The ledger shows explicit relationships: invited by, connected to, collaborates with. Influence flows through quality: when people shown as valuable contributors connect with someone, that someone receives positive influence in triage and discovery, weighted by the quality of the path, not raw counts. Addresses, domains, and businesses work the same way: a modern business that works well with others in the network becomes more visible inside the network configurations people choose, earned by relationships and contribution, never bought. No paid placement, no corporate ranking. Each person picks whose influence counts for them; the network view is theirs to configure.
 - **Write-back.** Ledger lines write back to each person's master profile under their data rules, like shared-document changes.
 
 ## Status
 
-Design, 2026-12-21. First case: austin@modern.doctor, reserved by Joe. Claim flow and ledger ship with the responder bundle process: spec here, Claude folds into CONFIG, acceptance cases in the registry.
+Design, 2026-12-21. First case: a reserved address, reserved by its owner. Claim flow and ledger ship with the responder bundle process: spec here, Claude folds into CONFIG, acceptance cases in the registry.
 
 ## Pulling person data into a thread
 
-Before an AI pulls a person's information into a thread (example: Mel's project data), it checks that everybody on the thread already has access to that information.
+Before an AI pulls a person's information into a thread (example: a person's project data), it checks that everybody on the thread already has access to that information.
 
 - If everyone already has access, use it.
 - If someone does not, do not quote or summarize it to them. Answer without it, or ask the owner.

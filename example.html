@@ -23,7 +23,7 @@
 <meta name="theme-color" content="#1d4ed8">
 <style>
 :root{--bg:#ffffff;--fg:#1a1d21;--muted:#5a626d;--card:#f4f6f8;--line:#d8dee6;--accent:#2563eb;--accentfg:#ffffff;--ok:#15803d;--warn:#b45309;--plan:#6d28d9;--radius:14px;--fs:1.125rem}
-html.dark{--bg:#12151a;--fg:#eef1f5;--muted:#a7b0bc;--card:#1c2129;--line:#333c48;--accent:#60a5fa;--accentfg:#0b1220;--ok:#4ade80;--warn:#fbbf24;--plan:#c4b5fd}
+html.dark,html[data-theme="dark"]{--bg:#12151a;--fg:#eef1f5;--muted:#a7b0bc;--card:#1c2129;--line:#333c48;--accent:#60a5fa;--accentfg:#0b1220;--ok:#4ade80;--warn:#fbbf24;--plan:#c4b5fd}
 html.big{--fs:1.35rem}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:var(--fs);line-height:1.6}
@@ -42,7 +42,7 @@ input[type=text],textarea,select{width:100%;padding:.7rem .8rem;font-size:1.05re
 label{font-weight:600;display:block;margin-top:.6rem}
 .badge{display:inline-block;font-size:.8rem;font-weight:700;border-radius:999px;padding:.12rem .6rem;vertical-align:middle;margin-left:.4rem}
 .live{background:var(--ok);color:#fff}.progress{background:var(--warn);color:#fff}.planned{background:var(--plan);color:#fff}.decision{background:transparent;border:2px solid var(--warn);color:var(--warn)}
-html.dark .live,html.dark .progress,html.dark .planned{color:#0b1220}
+html.dark .live,html.dark .progress,html.dark .planned,html[data-theme="dark"] .live,html[data-theme="dark"] .progress,html[data-theme="dark"] .planned{color:#0b1220}
 nav.top{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;justify-content:space-between;padding:.6rem 0;border-bottom:1px solid var(--line)}
 nav.top .links a{margin-right:1rem;font-weight:600;text-decoration:none}
 .toolbar button{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:.35rem .8rem;font-size:.95rem;cursor:pointer;margin-left:.35rem}
@@ -107,7 +107,7 @@ function syncTheme(){ if(tb){ tb.textContent = root.getAttribute("data-theme")==
 if(tb){ tb.addEventListener("click",function(){ var d=root.getAttribute("data-theme")==="dark"; root.setAttribute("data-theme", d?"light":"dark"); try{localStorage.setItem("ai-theme", d?"light":"dark");}catch(e){} syncTheme(); }); }
 syncTheme();
 var bb=document.getElementById("bigBtn");
-if(bb){ bb.addEventListener("click",function(){ document.body.classList.toggle("big"); }); }
+if(bb){ bb.addEventListener("click",function(){ root.classList.toggle("big"); }); }
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 window.__esc=esc;
 })();

@@ -3,7 +3,7 @@
 Version: 2026-12-21. Status: mail wiring live 2026-12-21.
 Secondary domain verified, DNS live, DKIM authenticating,
 catch-all routing live. Domain registered at Namecheap,
-order 222852029, ACTIVE to Dec 20, 2028, auto-renew on.
+ACTIVE to Dec 20, 2028, auto-renew on.
 Nothing public sends from emailmy.ai until SPF, DKIM and
 DMARC pass.
 

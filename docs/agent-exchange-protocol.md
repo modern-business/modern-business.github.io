@@ -91,7 +91,7 @@ owner confirms.
 
 First index lines (2026-12-20):
 
-- Mel taxes 2025. Owner: Claude. Status: documents received,
+- Private project. Owner: Claude. Status: documents received,
   analysis handed to Claude 2026-12-20. Details live in Claude
   project. Muse duplicate doc deletes on Claude confirmation.
 - ai@ mailbox and trigger. Owner: Muse (script), Claude

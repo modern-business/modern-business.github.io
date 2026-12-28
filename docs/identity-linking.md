@@ -37,7 +37,7 @@ No passwords. No account access. Just proof by sending.
 5. The connection is recorded. Every full-connect address
    gets a note.
 
-Why the confirm step. Ordinary mail from joe@modern.business
+Why the confirm step. Ordinary mail from owner work address
 does not fire the trigger. Only approval and decline
 commands do: a subject or first line starting with approve,
 approved, yes, decline, declined, or no. So the owner never connects by sending Connect from the
@@ -46,7 +46,7 @@ no connect step. New addresses connect by asking, then
 being approved.
 
 The same confirm covers reserved address claims. A request
-for ai+joe from an unlinked address drafts as reserved,
+for ai+owner from an unlinked address drafts as reserved,
 owner claim. Approving it links the sender and grants the
 address in one decision. The draft says so in plain words,
 so approval is never a surprise link.
@@ -74,18 +74,18 @@ belong to this ai@? The public file answers for public
 addresses. For private ones, the ai@ asks the owner first.
 No answer means no.
 
-## Joe setup, as the first case
+## Owner setup, as the first case
 
-- joepbreslin@gmail.com. Full connect. Trial user number
-  one. Connects when Joe approves the ai+joe owner claim
+- owner personal address. Full connect. Trial user number
+  one. Connects when the owner approves the ai+owner owner claim
   draft.
-- joe@modern.business. The owner and approver address.
+- owner work address. The owner and approver address.
   Approvals already work here. No Connect step needed.
 - Work address. Notify only, private file. Identity
   connected. Data stays at work. Nothing flows either way.
-  It connects the same way. Connect from work, Joe approves
+  It connects the same way. Connect from work, the owner approves
   the notify only level. No work data moves. Briefings
-  only, and only what Joe chooses to send there.
+  only, and only what the owner chooses to send there.
 
 ## Safeguards
 

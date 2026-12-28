@@ -27,7 +27,7 @@ open. Anyone can run their own.
 
 The public domain will be emailmy.ai. People will get
 addresses like sam@emailmy.ai. The front door address is
-start@emailmy.ai. A demo address is demo@emailmy.ai.
+ai@emailmy.ai (subject: Start). A demo address is ai@emailmy.ai (subject: Demo).
 
 Tasks:
 1. Ten tagline options. Short. Human. No jargon. A

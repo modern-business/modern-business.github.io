@@ -120,7 +120,7 @@ function renderDoc(doc, f) {
   p1.appendText('   |   ');
   p1.appendText('About modern.business').setLinkUrl(ABOUT_LINK);
   p1.appendText('   |   ');
-  p1.appendText('Send a correction').setLinkUrl('mailto:ai@modern.business?subject=Correct%20my%20info');
+  p1.appendText('Send a correction').setLinkUrl('mailto:ai@emailmy.ai?subject=Correct%20my%20info');
   b.appendParagraph('Updated ' + Utilities.formatDate(new Date(), 'America/New_York', 'MMM d, yyyy h:mm a') + ' ET').setItalic(true);
 }
 

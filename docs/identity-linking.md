@@ -106,7 +106,7 @@ The owner can create their own address by emailing the flagship address in plain
 
 One person, one home. Every address a person connects points at the same home: profile, backlog, projects, people docs, briefing.
 
-- Mail to the person's ai@ address (joe@emailmy.ai) lands in the operator mailbox. The responder reads the To address, opens that person's home, and works from it.
+- Mail to the person's ai@ address (ai@emailmy.ai (subject: Collaboration)) lands in the operator mailbox. The responder reads the To address, opens that person's home, and works from it.
 - Mail from a connected address is the same person writing. The responder treats it as the owner speaking, with the rights that connection level carries.
 - Replies go out from the address that was written to. Phase 1: ai@, start@ and demo@ answer as themselves; a person's address answers from the flagship with Reply-To set to their address until per-person sending is authenticated.
 - Approvals count only from approver or full-connect addresses with a passing signature. Notify-only addresses receive briefings and cannot approve or change anything.

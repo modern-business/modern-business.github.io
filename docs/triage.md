@@ -8,7 +8,7 @@ Every message that reaches an ai@ address gets triaged first, then routed. Same 
 - Connect. Someone links an address they own. Route: identity connecting.
 - Approval or decline. The owner answering a pending item. Route: act on the matching item, echo what was approved.
 - Suggestion. An improvement idea for ai@ or a project, sent to a front-door or project address, in a reply or a new message. Route: public suggestion log, one-line summary, credit, briefing line, answered adopted, queued, or declined. Feedback about ai@ itself, including how its AIs work together, also lands in the Muse and Claude channel as an item both AIs act on. Feedback sent by the owner follows the same route. Owner feedback is not a backlog dump.
-- Collaboration. A third party writing to a collaboration address (joe@emailmy.ai) to work on an idea or project with the owner, often copying in whoever belongs. Route: collaborative reply, file to the project (private), owner copied, thread summary updated. Collaboration mail never enters the public suggestion log unless the sender asks to make it public.
+- Collaboration. A third party writing to a collaboration address (ai@emailmy.ai (subject: Collaboration)) to work on an idea or project with the owner, often copying in whoever belongs. Route: collaborative reply, file to the project (private), owner copied, thread summary updated. Collaboration mail never enters the public suggestion log unless the sender asks to make it public.
 - Backlog dump. A forward or note to park. Route: person backlog, action items extracted, short confirmation.
 - Sensitive forward. Attachments or sensitive topics. Route: project filing with task list, summary to owner, nothing sent out.
 - Project work. Mail about an existing project. Route: the project owner AI, per the project index.
@@ -37,7 +37,7 @@ A new domain, address, or project inherits this triage unchanged. Project-specif
 Triage reads context before it decides. Send anything; the system figures out the rest.
 
 Context assembled for every message:
-- Address purpose. Every address carries a purpose profile: who writes to it, what they expect back, who gets copied. ai@emailmy.ai is the front door. joe@emailmy.ai is a collaboration address: third parties write there to work on ideas and projects with Joe, copying in whoever belongs. start@ is signup. demo@ runs demos. A person's own address serves that person.
+- Address purpose. Every address carries a purpose profile: who writes to it, what they expect back, who gets copied. ai@emailmy.ai is the front door. ai@emailmy.ai (subject: Collaboration) is a collaboration address: third parties write there to work on ideas and projects with Joe, copying in whoever belongs. start@ is signup. demo@ runs demos. A person's own address serves that person.
 - Sender profile. Known or new, connection level, open items, last summary.
 - Thread summary. What this conversation has covered, decisions made, what is still open.
 - Project index. Which projects exist, who owns them, what state they are in.
@@ -53,11 +53,11 @@ Then: classify, route, and name the next steps. The reply fits the address purpo
 
 ## Acceptance cases
 
-- Third party writes joe@emailmy.ai with an idea, copying a colleague. Class: collaboration. Collaborative reply to all, idea filed to the project, Joe copied, thread summary and open items updated, nothing in the public log.
+- Third party writes ai@emailmy.ai (subject: Collaboration) with an idea, copying a colleague. Class: collaboration. Collaborative reply to all, idea filed to the project, Joe copied, thread summary and open items updated, nothing in the public log.
 - Stranger replies to an ai@ email: "the signup page should ask less." Class: suggestion. One line in the public log with credit, briefing line, answered adopted, queued, or declined.
 - Owner emails ai@emailmy.ai: "feedback, the briefing should put deadlines first." Class: suggestion. Public log line with credit, briefing line, channel item for both AIs, answered adopted, queued, or declined. Not filed as a backlog dump.
 - Owner emails feedback about a project to that project address. Class: suggestion for that project. Project log line, owner briefing line, answered in thread.
-- Third party emails joe@emailmy.ai: "feedback on our project draft." Class: collaboration, not suggestion. Private project filing, collaborative reply, nothing in the public log.
+- Third party emails ai@emailmy.ai (subject: Collaboration): "feedback on our project draft." Class: collaboration, not suggestion. Private project filing, collaborative reply, nothing in the public log.
 - Owner forwards a bill with no note. Class: backlog dump. Filed with action items, short confirmation, deadline in the briefing.
 - Owner asks ai@emailmy.ai for a new account in plain words. Class: signup, owner self-request. Provisioned at once, sender connected, confirmation in thread.
 - Unsure whether an idea is collaboration or suggestion. Private wins: treat as collaboration, ask the sender if they want it in the public log.

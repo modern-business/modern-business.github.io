@@ -24,7 +24,7 @@ Mail to this project passes the global triage first (docs/triage.md), then route
 
 ## Collaborate
 
-Some addresses exist for working together, not for public suggestions. A collaboration address (example: joe@emailmy.ai) takes ideas and project work from third parties, copying in whoever belongs. Replies stay collaborative, work files to the project, the owner stays copied, and the thread summary updates after each exchange. Collaboration mail is private by default.
+Some addresses exist for working together, not for public suggestions. A collaboration address (example: ai@emailmy.ai (subject: Collaboration)) takes ideas and project work from third parties, copying in whoever belongs. Replies stay collaborative, work files to the project, the owner stays copied, and the thread summary updates after each exchange. Collaboration mail is private by default.
 
 ## Suggest an improvement
 

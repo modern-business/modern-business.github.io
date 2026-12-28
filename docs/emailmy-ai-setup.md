@@ -24,14 +24,14 @@ DMARC pass.
 
 People get name@emailmy.ai after approval. All mail lands in the
 ai@ mailbox. The responder reads the To address and knows whose
-ai@ it is. start@emailmy.ai is the signup front door. ai@emailmy.ai is the default public address (Joe, 2026-12-21). demo@emailmy.ai
+ai@ it is. ai@emailmy.ai (subject: Start) is the signup front door. ai@emailmy.ai is the default public address (Joe, 2026-12-21). ai@emailmy.ai (subject: Demo)
 runs demos. ai@modern.business keeps working unchanged.
 
 ## Route
 
 Google Workspace, same tenant as modern.business.
 
-1. Add emailmy.ai as a secondary domain in Google Admin (Joe decision 2026-12-20; a user alias domain would auto-create joe@emailmy.ai into Joe inbox and could not become primary later).
+1. Add emailmy.ai as a secondary domain in Google Admin (Joe decision 2026-12-20; a user alias domain would auto-create ai@emailmy.ai (subject: Collaboration) into Joe inbox and could not become primary later).
 2. Prove ownership with a TXT record at Namecheap DNS.
 3. Point MX records to Google.
 4. Catch-all routing scoped to emailmy.ai only: every address at emailmy.ai delivers to
@@ -47,7 +47,7 @@ Google Workspace, same tenant as modern.business.
   at Namecheap, turn signing on. Wait for Google to confirm.
 - DMARC: start at p=none with reports to ai@modern.business.
   Tighten to quarantine after clean reports.
-- Test: send to start@emailmy.ai and a test name from an outside
+- Test: send to ai@emailmy.ai (subject: Start) and a test name from an outside
   address. Check delivery, DKIM pass, and responder routing.
 
 ## Sending

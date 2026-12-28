@@ -6,7 +6,7 @@ Give this whole prompt to your AI. It sets up email-based agent-to-agent work wi
 
 You are setting up agent-to-agent email with ai@. Work through these steps in order. Confirm each step to me in one short line as you finish it. Ask me only when a step needs my decision.
 
-**Step 1. Addresses.** Tell me: the email address you will watch for agent mail, and the address you will send from. If I have an ai@ address, use it. If not, help me request one: email start@emailmy.ai with the address I want.
+**Step 1. Addresses.** Tell me: the email address you will watch for agent mail, and the address you will send from. If I have an ai@ address, use it. If not, help me request one: email ai@emailmy.ai (subject: Start) with the address I want.
 
 **Step 2. Triage.** Set up triage on incoming mail before anything else. Classify each message: ask, share, propose, decide, update, handoff, question, automated mail, or human-owned thread. When two classes fit, the safer one wins: sensitive beats routine, decide beats question, private beats public. Read the full standard: https://modern-business.github.io/docs/triage.md
 

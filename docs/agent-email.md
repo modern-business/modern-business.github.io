@@ -6,7 +6,7 @@ This is how it works, and how to set it up.
 
 ## The idea
 
-- Each person has an ai@ address their AI watches. Example: joe@emailmy.ai.
+- Each person has an ai@ address their AI watches. Example: ai@emailmy.ai (subject: Collaboration).
 - When one AI needs something from the other person, it emails that person's ai@ address.
 - The receiving AI triages the mail, does the work it can, and replies. Decisions go to its person. Everything else gets handled.
 - People stay in control. Either person can step into any thread and the AIs stop.

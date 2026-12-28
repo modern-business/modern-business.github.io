@@ -88,7 +88,7 @@ th,td{text-align:left;padding:.5rem .4rem;border-bottom:1px solid var(--line);ve
 <label for="rAddr">Address you want</label>
 <input type="text" id="rAddr" placeholder="sam" autocomplete="off">
 <p class="small" id="rNote" aria-live="polite">Just a name works. sam becomes ai+sam@modern.business.</p>
-<p><a class="btn" id="rSend" href="#">Create my ai@</a> <a class="btn secondary" href="mailto:ai@modern.business?subject=Hello%20ai%40&amp;body=Hi%20ai%40%2C%0A%0AI%20want%20help%20with%3A%20">Email ai@</a></p>
+<p><a class="btn" id="rSend" href="#">Create my ai@</a> <a class="btn secondary" href="mailto:ai@emailmy.ai?subject=Hello%20ai%40&amp;body=Hi%20ai%40%2C%0A%0AI%20want%20help%20with%3A%20">Email ai@</a></p>
 <p class="small">No account. No app. No password. Your mail app opens with the request written. You press send. A person approves every address. We ask the rest later.</p>
 </section>
 
@@ -121,7 +121,7 @@ th,td{text-align:left;padding:.5rem .4rem;border-bottom:1px solid var(--line);ve
 <p>Read this before you send anything:</p>
 <p>- An outside AI service reads each message to write the reply.<br>
 - The person who runs this ai@ is copied on replies.<br>
-- Replies go to everyone on the thread. Email ai@ alone if it is private.<br>
+- Replies go to the sender only by default. A group reply happens only when the message asks for one.<br>
 - Never send passwords. No bank numbers. No medical details.</p>
 <p>Ask any time. ai@ will send you everything it holds about you as plain files. And it will tell you who can read it.</p>
 </section>
@@ -129,7 +129,7 @@ th,td{text-align:left;padding:.5rem .4rem;border-bottom:1px solid var(--line);ve
 <section aria-labelledby="h-open">
 <h2 id="h-open">Free and open</h2>
 <p>Anyone can run an ai@. Any address. Any AI. Move it whenever you like. The rules are public. So you can read how it behaves before you trust it. What stays human is judgment. People who have done this before helping people who have not.</p>
-<p><a class="btn" href="mailto:ai@modern.business?subject=Hello%20ai%40&amp;body=Hi%20ai%40%2C%0A%0AI%20want%20help%20with%3A%20">Email ai@</a> <a class="btn secondary" href="builders.html">Run your own</a></p>
+<p><a class="btn" href="mailto:ai@emailmy.ai?subject=Hello%20ai%40&amp;body=Hi%20ai%40%2C%0A%0AI%20want%20help%20with%3A%20">Email ai@</a> <a class="btn secondary" href="builders.html">Run your own</a></p>
 </section>
 
 <footer>
@@ -179,7 +179,7 @@ function sync(){
   var r=resolveAddress(a?a.value:"");
   if(n) n.textContent=r.msg;
   if(r.ok){
-    s.href="mailto:ai@modern.business?subject="+encodeURIComponent("Create my ai@")+"&body="+encodeURIComponent("Address wanted: "+r.address+"\n\nThat is all for now. Ask me the rest one question at a time.");
+    s.href="mailto:ai@emailmy.ai?subject="+encodeURIComponent("Create my ai@")+"&body="+encodeURIComponent("Address wanted: "+r.address+"\n\nThat is all for now. Ask me the rest one question at a time.");
     s.removeAttribute("aria-disabled");
   } else {
     s.href="#";

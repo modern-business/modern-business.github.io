@@ -100,7 +100,7 @@ First index lines (2026-12-20):
   approval pending.
 - emailmy.ai. Owner: Muse. Status: live 2026-12-21. DKIM
   authenticating, catch-all to the ai@ mailbox, ai@, start@,
-  and demo@ aliases live; joe@emailmy.ai provisioned as the
+  and demo@ aliases live; ai@emailmy.ai (subject: Collaboration) provisioned as the
   collaboration address (named Admin alias still pending).
 - Work ai@ fork. Owner: work Claude. Status: script with Joe,
   tests at work. No data crosses.

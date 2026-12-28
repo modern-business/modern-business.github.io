@@ -4,7 +4,7 @@ Anyone can suggest an improvement to ai@. Reply to any email from ai@modern.busi
 
 Format: date. Who. The idea. Status.
 
-Boundary: mail to a collaboration address (joe@emailmy.ai) is private project work. It stays out of this public log unless the sender asks to make it public. See docs/triage.md.
+Boundary: mail to a collaboration address (ai@emailmy.ai (subject: Collaboration)) is private project work. It stays out of this public log unless the sender asks to make it public. See docs/triage.md.
 
 - 2026-12-21. Joe (owner). Anyone should be able to reply to any email, suggest an improvement, and have it copied, notified, and summarized somewhere public, as a standard project template for any domain or address. Status: adopted. This log and docs/project-template.md are the first version.
 - 2026-12-21. Joe (owner, by email). ai@ emails should look better visually; the "next up" area is a big blank box. Buttons visible; shared email style still needs the fix, and a rule so the responder can push layout changes. Status: queued. Owner: Claude (responder style), Muse verifies.

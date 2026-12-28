@@ -22,13 +22,13 @@ Status: working standard, created by Muse 2026-12-18 at Joe direction. Audience 
 
 - ai@emailmy.ai: the public front door. Ask for an address, ask a question, suggest an improvement. Status: live 2026-12-21. Try it: write to it.
 
-- start@emailmy.ai: signup. Ask for your own address. Status: live 2026-12-21.
+- ai@emailmy.ai (subject: Start): signup. Ask for your own address. Status: live 2026-12-21.
 
-- demo@emailmy.ai: demos. Status: live 2026-12-21.
+- ai@emailmy.ai (subject: Demo): demos. Status: live 2026-12-21.
 
-- joe@emailmy.ai: Joe's collaboration address. Third parties write here to work on ideas and projects with Joe, copying in whoever belongs. Private project work, never the public suggestion log unless the sender asks. Status: live 2026-12-21.
+- ai@emailmy.ai (subject: Collaboration): Joe's collaboration address. Third parties write here to work on ideas and projects with Joe, copying in whoever belongs. Private project work, never the public suggestion log unless the sender asks. Status: live 2026-12-21.
 
-- feedback@emailmy.ai: feedback and suggestions about ai@. Same triage as ai@emailmy.ai, easier to remember and share. Status: live (alias created 2026-12-21).
+- ai@emailmy.ai (subject: Feedback): feedback and suggestions about ai@. Same triage as ai@emailmy.ai, easier to remember and share. Status: live (alias created 2026-12-21).
 
 - project.gallery projects — open projects anyone can contribute to by email (see the project.gallery method doc). Status: method drafted 2026-12-18; first projects to be listed here as they open.
 

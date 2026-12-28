@@ -117,9 +117,9 @@ th,td{text-align:left;padding:.5rem .4rem;border-bottom:1px solid var(--line);ve
 <thead><tr><th scope="col">Address</th><th scope="col">Status</th><th scope="col">What it is</th></tr></thead>
 <tbody>
 <tr><td>ai@emailmy.ai</td><td><span class="badge live">Live</span></td><td>The front door. Ask for an address, ask a question, suggest an improvement.</td></tr>
-<tr><td>joe@emailmy.ai</td><td><span class="badge live">Live</span></td><td>Joe's collaboration address. Write here to work on ideas and projects with Joe.</td></tr>
-<tr><td>start@emailmy.ai</td><td><span class="badge live">Live</span></td><td>Signup. Ask for your own address.</td></tr>
-<tr><td>demo@emailmy.ai</td><td><span class="badge live">Live</span></td><td>Demos.</td></tr>
+<tr><td>ai@emailmy.ai (subject: Collaboration)</td><td><span class="badge live">Live</span></td><td>Joe's collaboration address. Write here to work on ideas and projects with Joe.</td></tr>
+<tr><td>ai@emailmy.ai (subject: Start)</td><td><span class="badge live">Live</span></td><td>Signup. Ask for your own address.</td></tr>
+<tr><td>ai@emailmy.ai (subject: Demo)</td><td><span class="badge live">Live</span></td><td>Demos.</td></tr>
 <tr><td>ai@modern.business</td><td><span class="badge live">Live</span></td><td>The first ai@: an AI that answers email, with a person copied to step in.</td></tr>
 <tr><td>project.gallery projects</td><td><span class="badge planned">Planned</span></td><td>Open projects anyone can contribute to by email.</td></tr>
 </tbody></table>
@@ -180,7 +180,7 @@ if(grid){
   cp.addEventListener("click",function(){ if(navigator.clipboard){ navigator.clipboard.writeText(p.body); } cp.textContent="Copied"; setTimeout(function(){cp.textContent="Copy prompt";},1500); });
   card.appendChild(cp);
   var em=document.createElement("a"); em.className="btn secondary"; em.textContent="Email it to ai@";
-  em.href="mailto:ai@modern.business?subject="+encodeURIComponent(p.title)+"&body="+encodeURIComponent(p.body);
+  em.href="mailto:ai@emailmy.ai?subject="+encodeURIComponent(p.title)+"&body="+encodeURIComponent(p.body);
   card.appendChild(document.createTextNode(" ")); card.appendChild(em);
   grid.appendChild(card);
  });
@@ -224,7 +224,7 @@ function sync(){
   var r=resolveAddress(a?a.value:"");
   if(n) n.textContent=r.msg;
   if(r.ok){
-    s.href="mailto:ai@modern.business?subject="+encodeURIComponent("Create my ai@")+"&body="+encodeURIComponent("Address wanted: "+r.address+"\n\nThat is all for now. Ask me the rest one question at a time.");
+    s.href="mailto:ai@emailmy.ai?subject="+encodeURIComponent("Create my ai@")+"&body="+encodeURIComponent("Address wanted: "+r.address+"\n\nThat is all for now. Ask me the rest one question at a time.");
     s.removeAttribute("aria-disabled");
   } else {
     s.href="#";
